@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>黃金梅利號｜6×6 補給自動排列</title>
+<style>
+  *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans JP",sans-serif;background:#0f172a;color:#f8fafc;padding:10px;max-width:720px;margin:auto;padding-bottom:72px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .badge{display:inline-block;background:#f59e0b22;color:#fbbf24;padding:5px 12px;border-radius:20px;font-weight:700;font-size:13px;border:1px solid #f59e0b44}
+  .lang-switch{display:inline-flex;background:#1e293b;border:1px solid #334155;border-radius:20px;padding:3px;gap:2px}
+  .lbtn{background:transparent;color:#94a3b8;border:0;padding:4px 10px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer}
+  .lbtn.on{background:#fbbf24;color:#0f172a}
+  
+  /* 頂部兩大功能頁籤：徹底免捲動、免切換小視窗 */
+  .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;position:sticky;top:6px;z-index:50;background:#0f172aee;padding:4px;border-radius:12px;backdrop-filter:blur(6px)}
+  .mtab{padding:11px 6px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:15px;font-weight:800;cursor:pointer;text-align:center;transition:all .15s}
+  .mtab.on{background:#38bdf8;color:#0f172a;border-color:#38bdf8;box-shadow:0 2px 10px rgba(56,189,248,0.3)}
+  
+  h2{margin:2px 0 8px;font-size:15px;color:#e2e8f0}
+  .panel{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px;margin-bottom:10px}
+  .shapes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .sbtn{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#cbd5e1;font-size:11px}
+  .sbtn:active{transform:scale(0.95);border-color:#fbbf24}
+  .sbtn.disabled{opacity:0.35;pointer-events:none}
+  .mini{display:grid;grid-template-columns:repeat(4,7px);grid-template-rows:repeat(4,7px);gap:1px;margin-bottom:3px}
+  .mc{width:7px;height:7px;border-radius:1px;background:transparent}
+  .mc.on{background:#38bdf8}
+  
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+  .card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:7px;display:flex;gap:6px;align-items:center}
+  .card.must{border-color:#f59e0b;background:#f59e0b15}
+  select{width:100%;padding:5px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #475569;font-size:15px;margin-bottom:5px}
+  .row{display:flex;gap:4px}
+  .btn{flex:1;padding:6px 3px;border-radius:6px;border:0;font-size:11px;font-weight:700;cursor:pointer}
+  .bmust{background:#334155;color:#cbd5e1}
+  .bmust.on{background:#f59e0b;color:#0f172a}
+  .bdel{background:#ef444422;color:#f87171}
+  .act{display:flex;gap:8px;margin:10px 0 2px}
+  .solve{flex:2;background:#10b981;color:#0f172a;padding:12px;border:0;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+  .clear{flex:1;background:#334155;color:#fff;padding:12px;border:0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+
+  /* 結果頁：滿版超大字棋盤 + 色塊圖例對照表（免縮字、在並排小視窗也超清楚） */
+  .board-box{width:100%;max-width:440px;margin:8px auto}
+  .board{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:#090d16;padding:6px;border-radius:12px;border:2px solid #475569;aspect-ratio:1/1;width:100%}
+  .cell{background:#1e293b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.85);font-size:clamp(16px, 5vw, 24px);user-select:none}
+  
+  /* 棋盤下方「顏色＋編號＋形狀＋詞條」清晰對照卡 */
+  .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+  .leg-item{display:flex;align-items:center;gap:8px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:6px 8px}
+  .leg-badge{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0;text-shadow:0 1px 2px rgba(0,0,0,0.7)}
+  .leg-txt{font-size:13px;font-weight:700;color:#f1f5f9;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .leg-sub{font-size:11px;color:#94a3b8;font-weight:600}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px}
+  .nbtn{background:#334155;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
+  .save-img-btn{width:100%;margin-top:10px;background:#f59e0b;color:#0f172a;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+
+  /* 底部快捷操作列 */
+  .dock{position:fixed;bottom:0;left:0;right:0;background:#0f172af2;backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 10px;display:flex;gap:8px;z-index:80;max-width:720px;margin:auto}
+  .dock button{flex:1;padding:11px 6px;border-radius:9px;border:0;font-size:14px;font-weight:800;cursor:pointer}
+  .d-edit{background:#334155;color:#f8fafc}
+  .d-run{background:#10b981;color:#0f172a}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="badge" id="ui-badge">⚓ 聯盟專屬工具｜黃金梅利號</div>
+  <div class="lang-switch">
+    <button class="lbtn on" id="lang-zh" onclick="setLang('zh')">繁體中文</button>
+    <button class="lbtn" id="lang-ja" onclick="setLang('ja')">日本語</button>
+  </div>
+</div>
+
+<!-- 頂部兩大視圖切換（選方塊 / 看擺法） -->
+<div class="main-tabs">
+  <button class="mtab on" id="tab-edit" onclick="switchView('edit')">1. 選方塊清單 (<span id="tcnt">0</span>)</button>
+  <button class="mtab" id="tab-res" onclick="switchView('res')">2. 看 6×6 擺法圖</button>
+</div>
+
+<!-- 視圖一：選方塊與清單 -->
+<div id="view-edit">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <h2 style="margin:0" id="ui-step1">點選新增補給（固定朝向不旋轉）</h2>
+      <span id="cnt" style="color:#fbbf24;font-weight:700;font-size:13px;white-space:nowrap">0 / 15</span>
+    </div>
+    <div class="shapes" id="shapes" style="margin-top:8px"></div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0" id="ui-step2">待選清單（優先湊滿 36 格）</h2>
+      <button onclick="clearAll()" id="ui-clear" style="background:#ef444422;color:#f87171;border:0;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">清空全部</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="act">
+      <button class="solve" id="ui-solve" onclick="runSolve(true)">⚡ 自動計算並顯示擺法圖</button>
+    </div>
+  </div>
+</div>
+
+<!-- 視圖二：純淨大字擺法圖＋顏色對照表 -->
+<div id="view-res" style="display:none">
+  <div class="panel">
+    <div id="stat" style="text-align:center;font-weight:800;color:#38bdf8;font-size:14px;margin-bottom:6px">請先點選補給形狀再按計算</div>
+    
+    <div class="board-box">
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="nav" id="nav" style="display:none">
+      <button class="nbtn" id="ui-prev" onclick="step(-1)">◀ 上一組</button>
+      <span id="idx" style="font-weight:800;color:#fbbf24;font-size:14px">1 / 1</span>
+      <button class="nbtn" id="ui-next" onclick="step(1)">下一組 ▶</button>
+    </div>
+
+    <!-- 一鍵產生可長按儲存/浮動小窗的圖片 -->
+    <button class="save-img-btn" id="btn-img" style="display:none" onclick="exportImage()">🖼️ 轉成圖片（長按存圖 / 相簿浮動對照）</button>
+    <div id="img-box" style="display:none;margin-top:10px;text-align:center;background:#090d16;padding:8px;border-radius:10px;border:1px dashed #fbbf24">
+      <div id="img-tip" style="color:#fbbf24;font-size:12px;font-weight:700;margin-bottom:6px">👇 長按下方圖片可儲存到相簿，或開啟相簿小窗懸浮在遊戲上！</div>
+      <img id="res-img" style="width:100%;max-width:360px;border-radius:8px;display:block;margin:auto">
+    </div>
+
+    <!-- 顏色編號對照表（格子內只放超大數字，文字放這裡，分屏完全不擠字） -->
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<!-- 底部固定快捷列 -->
+<div class="dock">
+  <button class="d-edit" id="ui-dock-edit" onclick="switchView('edit')">✏️ 修改方塊清單</button>
+  <button class="d-run" id="ui-dock-run" onclick="runSolve(true)">⚡ 計算並看圖</button>
+</div>
+
+<script>
+const MAX_ITEMS = 15;
+let curLang = 'zh';
+let statusState = { type: 'init', count: 0 };
+
+const I18N = {
+  zh: {
+    pageTitle: '黃金梅利號｜6×6 補給自動排列',
+    badge: '⚓ 聯盟專屬工具｜黃金梅利號',
+    tabEdit: (n) => `1. 選方塊清單 (${n})`,
+    tabRes: '2. 看 6×6 擺法圖',
+    step1: '點選新增補給（固定朝向不旋轉）',
+    step2: '待選清單（優先湊滿 36 格）',
+    solve: '⚡ 自動計算並顯示擺法圖',
+    clear: '清空全部',
+    selectStat: '選擇詞條(選填)',
+    mustOn: '★ 已必放',
+    mustOff: '☆ 設必放',
+    del: '移除',
+    prev: '◀ 上一組',
+    next: '下一組 ▶',
+    idx: (c, t) => `第 ${c} / ${t} 組解法`,
+    btnImg: '🖼️ 生成擺法圖片（長按存相簿／懸浮看）',
+    imgTip: '👇 長按圖片儲存到相簿，即可用手機相簿懸浮窗蓋在遊戲上對照！',
+    dockEdit: '✏️ 修改方塊',
+    dockRun: '⚡ 計算並看圖',
+    status: {
+      init: '請先點選補給形狀再按計算',
+      cleared: '已清空清單',
+      tooManyMust: '⚠️ 勾選「必放」不可超過 9 件！',
+      noSol: '❌ 勾選的「必放」無法同時塞入，請減少必放數量',
+      full: '🎉 完美 36 / 36 格全滿！（共 9 件）',
+      partial: (n) => `⚠️ 無法湊滿 36 格，已顯示最大 ${n} 件（${n * 4} 格）`
+    },
+    stats: ["","生命","攻擊","技能強度","攻擊速度","護甲穿透","抗性穿透","競技增傷","競技減傷","固傷增加","固傷減少","高傷防禦","低傷增強","攻擊破除","技強破除","護甲增強","抗性增強","威懾","壓制"],
+    shapes: ["橫I","直I","田O","T下","T右","T上","T左","橫S","直S","橫Z","直Z","J1","J2","J3","J4","L1","L2","L3","L4"]
+  },
+  ja: {
+    pageTitle: 'ゴーイング・メリー号｜6×6 補給自動配置',
+    badge: '⚓ 連盟専用｜ゴーイング・メリー号',
+    tabEdit: (n) => `1. パーツ選択 (${n})`,
+    tabRes: '2. 6×6 配置図を見る',
+    step1: '補給パーツを追加（回転なし）',
+    step2: '候補リスト（36マス全埋め優先）',
+    solve: '⚡ 自動計算して配置図を表示',
+    clear: '全クリア',
+    selectStat: 'ステータス(任意)',
+    mustOn: '★ 必須',
+    mustOff: '☆ 必須にする',
+    del: '削除',
+    prev: '◀ 前へ',
+    next: '次へ ▶',
+    idx: (c, t) => `パターン ${c} / ${t}`,
+    btnImg: '🖼️ 画像として保存（アルバム小窓表示用）',
+    imgTip: '👇 画像を長押しして保存すると、アルバムの小窓機能でゲーム画面に重ねられます！',
+    dockEdit: '✏️ パーツ編集',
+    dockRun: '⚡ 計算＆配置図',
+    status: {
+      init: 'パーツを選択して計算を押してください',
+      cleared: 'クリアしました',
+      tooManyMust: '⚠️「必須」は最大9個までです！',
+      noSol: '❌ 必須パーツが収まりません。必須数を減らしてください',
+      full: '🎉 完璧！36 / 36 マス全埋め（9個）',
+      partial: (n) => `⚠️ 36マス不可のため最大 ${n} 個（${n * 4} マス）を表示`
+    },
+    stats: ["","HP","攻撃力","スキル強度","攻撃速度","物理貫通","魔法貫通","競技与ダメ増","競技被ダメ減","固定ダメ増加","固定ダメ減少","高ダメ防御","低ダメ強化","攻撃破除","技強破除","物理防御強化","魔法防御強化","威圧","抑制"],
+    shapes: ["横I","縦I","田O","T下","T右","T上","T左","横S","縦S","横Z","縦Z","J1","J2","J3","J4","L1","L2","L3","L4"]
+  }
+};
+
+const COLORS = ["#2563eb","#059669","#d97706","#e11d48","#7c3aed","#0891b2","#ea580c","#4f46e5","#0d9488"];
+const COORDS = [
+  [[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[1,0],[2,0],[1,1]],
+  [[1,0],[1,1],[1,2],[0,1]],[[0,1],[1,1],[2,1],[1,0]],[[0,1],[0,2],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[0,1],[1,1],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[0,1],[1,0],[2,0]],[[0,0],[1,0],[1,1],[1,2]],[[0,1],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[0,2],[1,0]],[[0,0],[1,0],[2,0],[2,1]],[[0,2],[1,0],[1,1],[1,2]],[[0,0],[0,1],[1,1],[2,1]]
+];
+let items = [], sols = [], curSol = 0;
+
+function switchView(v) {
+  document.getElementById('view-edit').style.display = v === 'edit' ? 'block' : 'none';
+  document.getElementById('view-res').style.display = v === 'res' ? 'block' : 'none';
+  document.getElementById('tab-edit').classList.toggle('on', v === 'edit');
+  document.getElementById('tab-res').classList.toggle('on', v === 'res');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setLang(lang) {
+  curLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'ja';
+  document.getElementById('lang-zh').classList.toggle('on', lang === 'zh');
+  document.getElementById('lang-ja').classList.toggle('on', lang === 'ja');
+  const t = I18N[lang];
+  document.title = t.pageTitle;
+  document.getElementById('ui-badge').innerText = t.badge;
+  document.getElementById('tab-edit').innerText = t.tabEdit(items.length);
+  document.getElementById('tab-res').innerText = t.tabRes;
+  document.getElementById('ui-step1').innerText = t.step1;
+  document.getElementById('ui-step2').innerText = t.step2;
+  document.getElementById('ui-solve').innerText = t.solve;
+  document.getElementById('ui-clear').innerText = t.clear;
+  document.getElementById('ui-prev').innerText = t.prev;
+  document.getElementById('ui-next').innerText = t.next;
+  document.getElementById('btn-img').innerText = t.btnImg;
+  document.getElementById('img-tip').innerText = t.imgTip;
+  document.getElementById('ui-dock-edit').innerText = t.dockEdit;
+  document.getElementById('ui-dock-run').innerText = t.dockRun;
+  initShapes();
+  renderList();
+  renderStatus();
+  if (sols.length) {
+    document.getElementById('idx').innerText = t.idx(curSol + 1, sols.length);
+    drawBoard(sols[curSol]);
+  }
+}
+
+function renderStatus() {
+  const s = I18N[curLang].status;
+  document.getElementById('stat').innerText = statusState.type === 'partial' ? s.partial(statusState.count) : s[statusState.type];
+}
+
+function miniHTML(coords) {
+  let set = new Set(coords.map(p => p[0] + ',' + p[1])), h = '<div class="mini">';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) h += `<div class="mc ${set.has(r + ',' + c) ? 'on' : ''}"></div>`;
+  return h + '</div>';
+}
+
+function initShapes() {
+  const names = I18N[curLang].shapes;
+  document.getElementById('shapes').innerHTML = COORDS.map((c, i) =>
+    `<button class="sbtn" id="sb${i}" onclick="addItem(${i})">${miniHTML(c)}<span>${names[i]}</span></button>`
+  ).join('');
+  const full = items.length >= MAX_ITEMS;
+  COORDS.forEach((_, i) => document.getElementById('sb' + i).classList.toggle('disabled', full));
+}
+
+function addItem(idx) {
+  if (items.length >= MAX_ITEMS) return;
+  items.push({ id: Date.now() + Math.random(), sIdx: idx, statIdx: 0, must: false });
+  renderList();
+}
+
+function delItem(i) { items.splice(i, 1); renderList(); }
+function togMust(i) { items[i].must = !items[i].must; renderList(); }
+function setStat(i, v) { items[i].statIdx = parseInt(v, 10) || 0; }
+function clearAll() {
+  items = [];
+  sols = [];
+  renderList();
+  drawBoard(null);
+  statusState = { type: 'cleared', count: 0 };
+  renderStatus();
+  document.getElementById('nav').style.display = 'none';
+  document.getElementById('btn-img').style.display = 'none';
+  document.getElementById('img-box').style.display = 'none';
+}
+
+function renderList() {
+  const t = I18N[curLang];
+  const full = items.length >= MAX_ITEMS;
+  document.getElementById('cnt').innerText = `${items.length} / ${MAX_ITEMS}`;
+  document.getElementById('tab-edit').innerText = t.tabEdit(items.length);
+  COORDS.forEach((_, i) => document.getElementById('sb' + i).classList.toggle('disabled', full));
+  document.getElementById('cards').innerHTML = items.map((it, i) => `
+    <div class="card ${it.must ? 'must' : ''}">
+      <div style="text-align:center"><b style="color:#fbbf24;font-size:12px">#${i + 1}</b>${miniHTML(COORDS[it.sIdx])}</div>
+      <div style="flex:1;min-width:0">
+        <select onchange="setStat(${i},this.value)">${t.stats.map((st, sIdx) => `<option value="${sIdx}" ${it.statIdx === sIdx ? 'selected' : ''}>${sIdx === 0 ? t.selectStat : st}</option>`).join('')}</select>
+        <div class="row">
+          <button class="btn bmust ${it.must ? 'on' : ''}" onclick="togMust(${i})">${it.must ? t.mustOn : t.mustOff}</button>
+          <button class="btn bdel" onclick="delItem(${i})">${t.del}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function runSolve(goRes) {
+  if (!items.length) {
+    if (goRes) switchView('res');
+    return;
+  }
+  const mustList = items.map((it, i) => ({ ...it, num: i + 1 })).filter(x => x.must);
+  const optList = items.map((it, i) => ({ ...it, num: i + 1 })).filter(x => !x.must);
+  if (mustList.length > 9) {
+    statusState = { type: 'tooManyMust', count: 0 };
+    renderStatus();
+    if (goRes) switchView('res');
+    return;
+  }
+
+  let bestCount = -1, found = [], seen = new Set();
+  const grid = Array.from({ length: 6 }, () => Array(6).fill(null));
+  const targetMax = Math.min(9, items.length);
+
+  function canPlace(coords, r0, c0) {
+    for (let [dr, dc] of coords) {
+      let r = r0 + dr, c = c0 + dc;
+      if (r < 0 || r >= 6 || c < 0 || c >= 6 || grid[r][c]) return false;
+    }
+    return true;
+  }
+
+  function place(coords, r0, c0, val) {
+    for (let [dr, dc] of coords) grid[r0 + dr][c0 + dc] = val;
+  }
+
+  function recordSolution(placedCount) {
+    if (placedCount > bestCount) { bestCount = placedCount; found = []; seen.clear(); }
+    if (placedCount === bestCount && placedCount > 0) {
+      if (bestCount === 9 && found.length >= 60) return;
+      const sig = grid.map(row => row.map(cell => cell ? cell.sIdx : '.').join('')).join('|');
+      if (!seen.has(sig)) { seen.add(sig); found.push(grid.map(row => [...row])); }
+    }
+  }
+
+  function dfsOpt(oIdx, placedCount) {
+    if (bestCount === 9 && found.length >= 60) return;
+    if (placedCount + (optList.length - oIdx) < bestCount) return;
+    if (placedCount === targetMax || oIdx === optList.length) { recordSolution(placedCount); return; }
+    const it = optList[oIdx], coords = COORDS[it.sIdx];
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        if (canPlace(coords, r, c)) {
+          place(coords, r, c, it);
+          dfsOpt(oIdx + 1, placedCount + 1);
+          place(coords, r, c, null);
+        }
+      }
+    }
+    if (placedCount + (optList.length - oIdx - 1) >= bestCount) dfsOpt(oIdx + 1, placedCount);
+  }
+
+  function dfsMust(mIdx) {
+    if (bestCount === 9 && found.length >= 60) return;
+    if (mIdx === mustList.length) { dfsOpt(0, mustList.length); return; }
+    const it = mustList[mIdx], coords = COORDS[it.sIdx];
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        if (canPlace(coords, r, c)) {
+          place(coords, r, c, it);
+          dfsMust(mIdx + 1);
+          place(coords, r, c, null);
+        }
+      }
+    }
+  }
+
+  dfsMust(0);
+  sols = found.slice(0, 60);
+  curSol = 0;
+  document.getElementById('img-box').style.display = 'none';
+  if (!sols.length) {
+    statusState = { type: 'noSol', count: 0 };
+    renderStatus();
+    document.getElementById('nav').style.display = 'none';
+    document.getElementById('btn-img').style.display = 'none';
+    drawBoard(null);
+  } else {
+    updateSolView();
+  }
+  if (goRes) switchView('res');
+}
+
+function step(d) {
+  if (!sols.length) return;
+  curSol = (curSol + d + sols.length) % sols.length;
+  document.getElementById('img-box').style.display = 'none';
+  updateSolView();
+}
+
+function updateSolView() {
+  const g = sols[curSol], used = new Set();
+  g.forEach(r => r.forEach(c => c && used.add(c.id)));
+  statusState = used.size === 9 ? { type: 'full', count: 9 } : { type: 'partial', count: used.size };
+  renderStatus();
+  document.getElementById('nav').style.display = sols.length > 1 ? 'flex' : 'none';
+  document.getElementById('btn-img').style.display = 'block';
+  document.getElementById('idx').innerText = I18N[curLang].idx(curSol + 1, sols.length);
+  drawBoard(g);
+}
+
+function drawBoard(g) {
+  const t = I18N[curLang];
+  let colorMap = new Map(), pieceList = [], cIdx = 0, html = '';
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      const cell = g ? g[r][c] : null;
+      if (!cell) {
+        html += `<div class="cell"></div>`;
+      } else {
+        if (!colorMap.has(cell.id)) {
+          const col = COLORS[cIdx++ % COLORS.length];
+          colorMap.set(cell.id, col);
+          pieceList.push({ ...cell, color: col });
+        }
+        const bg = colorMap.get(cell.id);
+        const same = (rr, cc) => (rr >= 0 && rr < 6 && cc >= 0 && cc < 6 && g[rr][cc] && g[rr][cc].id === cell.id);
+        const br = `${same(r-1,c)||same(r,c-1)?'0':'8px'} ${same(r-1,c)||same(r,c+1)?'0':'8px'} ${same(r+1,c)||same(r,c+1)?'0':'8px'} ${same(r+1,c)||same(r,c-1)?'0':'8px'}`;
+        html += `<div class="cell" style="background:${bg};border-radius:${br}">#${cell.num}</div>`;
+      }
+    }
+  }
+  document.getElementById('board').innerHTML = html;
+
+  // 下方產生清晰的「色塊＋編號＋形狀＋詞條」對照表
+  pieceList.sort((a, b) => a.num - b.num);
+  document.getElementById('legend').innerHTML = pieceList.map(p => {
+    const statTxt = p.statIdx > 0 ? t.stats[p.statIdx] : t.shapes[p.sIdx];
+    const subTxt = p.statIdx > 0 ? t.shapes[p.sIdx] : '';
+    return `<div class="leg-item">
+      <div class="leg-badge" style="background:${p.color}">#${p.num}</div>
+      <div style="min-width:0">
+        <div class="leg-txt">${statTxt}</div>
+        ${subTxt ? `<div class="leg-sub">${subTxt}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function exportImage() {
+  if (!sols.length) return;
+  const g = sols[curSol], t = I18N[curLang];
+  const cv = document.createElement('canvas');
+  const size = 600, pad = 20, cellSz = (size - pad * 2) / 6;
+  cv.width = size;
+  cv.height = size + 140;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  let colorMap = new Map(), pieceList = [], cIdx = 0;
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      const cell = g[r][c];
+      const x = pad + c * cellSz, y = pad + r * cellSz;
+      if (!cell) {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(x + 2, y + 2, cellSz - 4, cellSz - 4);
+      } else {
+        if (!colorMap.has(cell.id)) {
+          const col = COLORS[cIdx++ % COLORS.length];
+          colorMap.set(cell.id, col);
+          pieceList.push({ ...cell, color: col });
+        }
+        ctx.fillStyle = colorMap.get(cell.id);
+        ctx.fillRect(x + 1, y + 1, cellSz - 2, cellSz - 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('#' + cell.num, x + cellSz / 2, y + cellSz / 2);
+      }
+    }
+  }
+
+  pieceList.sort((a, b) => a.num - b.num);
+  ctx.font = 'bold 18px sans-serif';
+  ctx.textAlign = 'left';
+  pieceList.forEach((p, idx) => {
+    const col = idx % 3, row = Math.floor(idx / 3);
+    const lx = pad + col * 190, ly = size + 25 + row * 36;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(lx, ly - 14, 24, 24);
+    ctx.fillStyle = '#ffffff';
+    const lbl = `#${p.num} ${p.statIdx > 0 ? t.stats[p.statIdx] : t.shapes[p.sIdx]}`;
+    ctx.fillText(lbl, lx + 30, ly);
+  });
+
+  document.getElementById('res-img').src = cv.toDataURL('image/png');
+  document.getElementById('img-box').style.display = 'block';
+  document.getElementById('img-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+initShapes();
+drawBoard(null);
+</script>
+</body>
+</html>
