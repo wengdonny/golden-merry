@@ -60,14 +60,12 @@
   </style>
 </head>
 <body>
-  <!-- 最頂端：每日官網打卡提醒橫幅（字體加大版） -->
   <div style="background: linear-gradient(90deg, #1e293b, #0f172a); border: 1px solid rgba(251, 191, 36, 0.7); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
     <div style="font-size: 1.08rem; color: #fde68a; line-height: 1.4;">
       <span class="lang-zh">📅 <strong>每日必做：</strong>記得前往官網領取每日打卡獎勵！</span>
       <span class="lang-ja" style="display:none;">📅 <strong>毎日のお願い：</strong>公式サイトで毎日チェックイン報酬を受取！</span>
     </div>
-    <button type="button" onclick="window.open('https://gamermall.net' + '/global/flot/recharge', '_blank')" style="background: #f59e0b; color: #0f172a; font-weight: 800; padding: 8px 16px; border-radius: 8px; font-size: 0.98rem; white-space: nowrap;">
-
+    <button type="button" id="topCheckinBtn" style="background: #f59e0b; color: #0f172a; font-weight: 800; padding: 8px 16px; border-radius: 8px; font-size: 0.98rem; white-space: nowrap;">
       <span class="lang-zh">前往官網每日打卡 ↗</span>
       <span class="lang-ja" style="display:none;">毎日チェックインへ ↗</span>
     </button>
@@ -84,9 +82,7 @@
     </div>
   </header>
 
-  <!-- ④ 每日活動與世界 BOSS 自動提醒條 -->
   <div id="dailyEventBar" style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 9px; padding: 8px 12px; margin-top: 10px; font-size: 0.88rem; color: #e0f2fe; display: flex; align-items: center; gap: 6px;"></div>
-
   <section>
     <h2 data-i18n="secImg">📷 遊戲背包截圖對照板（免切畫面）</h2>
     <div class="btn-row">
@@ -122,7 +118,6 @@
   <section>
     <h2 data-i18n="sec2">2. 待選清單（設為必放將固定同色優先排列）</h2>
     <div class="selected-list" id="selectedList"></div>
-    <!-- ③ 6×6 補給組合一鍵儲存／讀取 -->
     <div class="btn-row" style="margin-bottom: 8px;">
       <button type="button" onclick="savePreset(1)" style="flex:1; font-size:0.82rem; background:#1e293b; border:1px solid #38bdf8; color:#38bdf8;">💾 存為組合1</button>
       <button type="button" onclick="loadPreset(1)" style="flex:1; font-size:0.82rem; background:#0f172a; border:1px solid #334155;">📂 讀組合1</button>
@@ -145,7 +140,6 @@
     </div>
   </section>
 
-  <!-- 詞條圖鑑速查區 -->
   <section>
     <h2 style="margin-bottom:0; cursor:pointer;" onclick="toggleGuide()">
       <span class="lang-zh">📖 補給詞條效果圖鑑（5 大分類速查）</span>
@@ -154,7 +148,105 @@
     </h2>
     <div id="statGuideBox" style="display:none; margin-top:12px; border-top:1px solid var(--card-border); padding-top:10px; font-size:0.86rem;"></div>
   </section>
-  <!-- 角色升星碎片與停手星級攻略（雙語版） -->
+  <section>
+    <h2 style="margin-bottom:0; cursor:pointer;" onclick="const b=document.getElementById('ruleGuideBox'),t=document.getElementById('btnRuleToggle'),h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合閱讀 ▲'):(currentLang==='ja'?'開く ▼':'展開閱讀 ▼');">
+      <span class="lang-zh">💡 新手避坑、基地委任與每日必做鐵則</span>
+      <span class="lang-ja" style="display:none;">💡 初心者向けリソース節約・拠点委任・日課の鉄則</span>
+      <button type="button" id="btnRuleToggle" style="padding:4px 10px; font-size:0.8rem;">展開閱讀 ▼</button>
+    </h2>
+    <div id="ruleGuideBox" style="display:none; margin-top:12px; border-top:1px solid var(--card-border); padding-top:12px; font-size:0.85rem; line-height:1.6;">
+      <div class="lang-zh">
+        <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">一、資源與鑽石鐵則（最容易踩坑）</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div style="background:#0f172a; border-left:3px solid #ef4444; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#fca5a5;">鑽石絕對不抽常駐卡池：</strong>無課或微課玩家平日至少囤 <strong style="color:#fbbf24;">12,000～15,000 鑽石</strong>，全數留給限時的「幸運轉盤」或限定賽季池，才能保底拿下核心主C碎片與陣法。</div>
+          <div style="background:#0f172a; border-left:3px solid #f59e0b; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#fbbf24;">轉盤券囤到檔位再抽：</strong>幸運轉盤的抽獎券可以跨期保留，建議囤滿 <strong style="color:#38bdf8;">200 抽</strong>（或 S2 以後 <strong style="color:#38bdf8;">400 抽</strong>拿陣法）再一口氣抽完拿滿保底大獎，切忌零散單抽。</div>
+          <div style="background:#0f172a; border-left:3px solid #f59e0b; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#fbbf24;">萬能碎片只給主C與主T：</strong>傳說萬能碎片全數集中給核心輸出（如蘭博、雷教授）或主坦（大嘴山姆），絕不浪費在功能型輔助（如機器屠夫、蜜雪兒）身上。</div>
+        </div>
+        <div style="color:var(--primary); font-weight:700; font-size:0.95rem; margin-bottom:6px;">二、戰鬥與陣容底層邏輯</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">只養 5 人主力，善用「無損重生」：</strong>前期抽到什麼就先用誰過渡，拿到主力傳說角後直接點擊重生，會 <strong style="color:#34d399;">100% 返還經驗與進階石</strong>（僅角色碎片不返還），完全不用怕練錯浪費養成材料。</div>
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">陣容標準公式「1坦 ＋ 1主C ＋ 1～2輔助 ＋ 1控場」：</strong>前排負責聚怪或反傷（如大嘴山姆），後排主C吃滿全隊增益（如巫師老侃加攻速暴擊），再配一位打斷/冰凍控場（如蜜雪兒）即可應對絕大多數關卡。</div>
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">站位決定勝負：</strong>推圖卡關時，把主力坦克對準敵方火力最強的一路；若敵方有切後刺客（如千代、小丑傑克），則將副坦或高血量輔助調至後排角落保護主C。</div>
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">海獸搭配看陣營與無損繼承：</strong>海獸優先選擇與主C同陣營（吃滿屬性加成），前期先用過渡海獸，抽到核心海獸後透過無損繼承轉移等級即可，開局不要盲目把資源砸在低階海獸上。</div>
+        </div>
+        <div style="color:#34d399; font-weight:700; font-size:0.95rem; margin-bottom:6px;">三、基地經營與「英雄委任」系統</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#34d399;">主線優先推過 70 關：</strong>開荒期盡快推主線至 <strong style="color:#fbbf24;">70 關</strong>，掛機收益才會開始產出升級建築必備的藍圖，且掛機箱子上限為 <strong style="color:#fbbf24;">8 小時</strong>，記得定時領取。</div>
+          <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#34d399;">建築升級先保生存與自動化：</strong>前期優先將資源收集器升至 <strong style="color:#fbbf24;">3 級</strong>解鎖自動打撈，接著依序升級淨水、切魚／廚房與材料廠（粗紙、壁紙、銅錠中期極缺），藍圖不要平均亂點。</div>
+          <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#34d399;">生活技能與英雄委任別亂點：</strong>每個英雄都有「戰鬥技能」與「生活／生產技能」，負責在基地打工的紫卡、藍卡（如海森堡加農田／廚房速度）只點生活技能，委任時優先看 <strong style="color:#fbbf24;">生產時間縮減 ＞ 建造速度</strong>，不要用系統一鍵委任覆蓋掉專屬加成角。</div>
+        </div>
+        <div style="color:#c084fc; font-weight:700; font-size:0.95rem; margin-bottom:6px;">四、每日必做與聯盟互動</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div style="background:#0f172a; border-left:3px solid #c084fc; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#e879f9;">聯盟互助與商店兌換：</strong>每天把聯盟互助點滿，聯盟商店優先兌換<strong style="color:#fbbf24;">英雄碎片、藍圖與技能書</strong>。</div>
+          <div style="background:#0f172a; border-left:3px solid #c084fc; padding:8px 10px; border-radius:6px; color:#e2e8f0;">
+            <div style="margin-bottom:4px;">• <strong style="color:#e879f9;">每天必清三件事：</strong></div>
+            <div style="padding-left:10px; margin-bottom:3px;"><strong>1. 試煉副本：</strong>每天打到推不動的最高層數後，直接掃蕩領滿英雄經驗、強化石與海獸經驗。</div>
+            <div style="padding-left:10px; margin-bottom:3px;"><strong>2. 世界 BOSS 與聯盟情報：</strong>早晚打滿世界 BOSS 拿鑽石與成就獎勵；聯盟情報派主力打高星擊退獎勵，低戰力隊伍派去採集。</div>
+            <div style="padding-left:10px;"><strong>3. 不差錢商人與居民委託：</strong>優先完成給經驗、金幣與稀有建材的訂單，缺材料善用聯盟互助求助。</div>
+          </div>
+        </div>
+      </div>
+      <div class="lang-ja" style="display:none;">
+        <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">一、リソースとダイヤの鉄則（最重要）</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div style="background:#0f172a; border-left:3px solid #ef4444; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#fca5a5;">恒常ガチャにダイヤは絶対使わない：</strong>無課金・微課金は普段から最低 <strong style="color:#fbbf24;">12,000〜15,000ダイヤ</strong>を貯蓄し、期間限定の「幸運ルーレット」やシーズン限定ガチャの天井確保に全振りする。</div>
+          <div style="background:#0f172a; border-left:3px solid #f59e0b; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#fbbf24;">ルーレット券は天井分まで貯めて引く：</strong>幸運ルーレット券は次回へ持ち越し可能。中途半端な単発は避け、<strong style="color:#38bdf8;">200連</strong>（S2以降は陣法狙いで<strong style="color:#38bdf8;">400連</strong>）貯めて一気に天井報酬を回収する。</div>
+          <div style="background:#0f172a; border-left:3px solid #f59e0b; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#fbbf24;">万能欠片はメインCとメインTのみ：</strong>伝説万能欠片は主力アタッカー（ランボー・雷教授）やメインタンク（ビッグマウスサム）に集中させ、ギミック補助枠（メカブッチャー・ミシェル等）には使わない。</div>
+        </div>
+        <div style="color:var(--primary); font-weight:700; font-size:0.95rem; margin-bottom:6px;">二、戦闘とパーティ編成の基本ロジック</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">主力5名のみ育成＆「無損失リセット」活用：</strong>序盤は手持ちのキャラで進め、主力伝説キャラ入手後にリセットすれば <strong style="color:#34d399;">経験値と昇格石が100%返還</strong>（欠片のみ対象外）されるため育成ミスを恐れる必要はない。</div>
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">編成黄金比「タンク1 ＋ メインC1 ＋ 補助1〜2 ＋ 妨害1」：</strong>前衛で敵を集め（ビッグマウスサム等）、後衛メインCにバフを集中（ウィザードラオカン等）、さらに凍結・妨害役（ミシェル等）を加えるのが基本形。</div>
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">配置調整で格上突破：</strong>詰まった時はメインタンクを敵の最大火力ラインに正面配置。後衛アサシン（千代・ジョーカー等）がいる場合はサブタンクや高HP補助を後列の角に置いて主Cを守る。</div>
+          <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#38bdf8;">海獣は陣営一致＆レベル継承：</strong>海獣はメインCと同じ陣営を選んでステータスボーナスを最大化。序盤は繋ぎの海獣を使い、本命入手後にレベル継承で移せば無駄がない。</div>
+        </div>
+        <div style="color:#34d399; font-weight:700; font-size:0.95rem; margin-bottom:6px;">三、拠点経営と「英雄委任」システム</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#34d399;">メインステージ70突破を最優先：</strong>開拓期はまず <strong style="color:#fbbf24;">ステージ70</strong> クリアを目指す。ここから放置報酬で建築必須の設計図がドロップする。放置箱の上限は <strong style="color:#fbbf24;">8時間</strong> なのでこまめに回収。</div>
+          <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#34d399;">建築は自動化と生活基盤から：</strong>まず資源回収機を <strong style="color:#fbbf24;">Lv.3</strong> にして自動サルベージを解放。その後は浄水・調理場・資材工場（粗紙・壁紙・銅インゴットは中盤激しく不足）の順に強化し、設計図を均等にバラ撒かない。</div>
+          <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#34d399;">生活スキルと手動委任の徹底：</strong>拠点作業用の紫・青キャラ（ハイゼンベルクの農地・調理加速等）は生活スキルのみ強化。委任は <strong style="color:#fbbf24;">生産時間短縮 ＞ 建築速度</strong> を重視し、「一括委任」で特効キャラが上書きされないよう注意。</div>
+        </div>
+        <div style="color:#c084fc; font-weight:700; font-size:0.95rem; margin-bottom:6px;">四、毎日の日課と同盟活動</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div style="background:#0f172a; border-left:3px solid #c084fc; padding:8px 10px; border-radius:6px; color:#e2e8f0;">• <strong style="color:#e879f9;">同盟ヘルプとショップ交換：</strong>毎日の同盟ヘルプを上限まで回し、同盟ショップでは<strong style="color:#fbbf24;">英雄の欠片・設計図・スキル書</strong>を最優先で交換する。</div>
+          <div style="background:#0f172a; border-left:3px solid #c084fc; padding:8px 10px; border-radius:6px; color:#e2e8f0;">
+            <div style="margin-bottom:4px;">• <strong style="color:#e879f9;">毎日必ず消化する3つの日課：</strong></div>
+            <div style="padding-left:10px; margin-bottom:3px;"><strong>1. 試練ダンジョン：</strong>限界階層まで登った後、掃討で英雄経験値・強化石・海獣経験値を最大まで回収。</div>
+            <div style="padding-left:10px; margin-bottom:3px;"><strong>2. ワールドBOSS＆同盟情報：</strong>朝晩のワールドBOSSでダイヤ回収。同盟情報は主力で高ランク討伐、サブ部隊で採集を行う。</div>
+            <div style="padding-left:10px;"><strong>3. 豪商＆住民依頼：</strong>経験値・金貨・レア建材が貰える注文を優先し、不足資材は同盟ヘルプで支援を要請する。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:0; cursor:pointer;" onclick="toggleHeroDB()">
+      <span id="heroSectionTitle">🛡️ 角色配裝與養成圖鑑（勳章 / 晶片 / 裝備）</span>
+      <button type="button" id="btnHeroToggle" style="padding:4px 10px; font-size:0.8rem;">展開查詢 ▼</button>
+    </h2>
+    <div id="heroDbBox" style="display:none; margin-top:12px; border-top:1px solid var(--card-border); padding-top:10px;">
+      <div class="lang-zh" style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:0.84rem; line-height:1.55;">
+        <div style="color:#fbbf24; font-weight:700; margin-bottom:4px;">📌 四、全隊通用養成與資源分配鐵則</div>
+        <div style="color:#e2e8f0; margin-bottom:4px;"><strong>1. 裝備與紅裝分配：</strong>無課與微課玩家將超凡紅裝與萬能碎片集中給<strong>自由鬥士、蘭博、大嘴山姆、巫師老侃</strong>（或你的核心主C如雷教授、老喬），其餘輔助與副坦穿史詩／傳說裝備過渡即可。</div>
+        <div style="color:#e2e8f0; margin-bottom:4px;"><strong>2. 主核芯唯一性：</strong>全隊同時只能有一人攜帶<strong>漁獲</strong>與<strong>御風</strong>（多人攜帶會共享冷卻或效果衝突），升級材料優先順序建議為：<strong style="color:#38bdf8;">漁獲 ＞ 石化 ＞ 雷蟄 ＞ 御風／冰寒</strong>。</div>
+        <div style="color:#e2e8f0;"><strong>3. 徽章選擇原則：</strong><strong>詞條對 ＞ 品質高 ＞ 等級高</strong>，前期輔助徽章升至 65 級即可停手，將經驗徽章全數灌給主C與主T。</div>
+      </div>
+      <div class="lang-ja" style="display:none; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:0.84rem; line-height:1.55;">
+        <div style="color:#fbbf24; font-weight:700; margin-bottom:4px;">📌 四、全パーティ共通育成・リソース配分の鉄則</div>
+        <div style="color:#e2e8f0; margin-bottom:4px;"><strong>1. 装備と赤装備の配分：</strong>無課金・微課金は赤装備（超越）と万能欠片を<strong>自由闘士・ランボー・ビッグマウスサム・ウィザードラオカン</strong>（または雷教授・ラオジョウ）に集中させ、他のサポーターやサブタンクは紫・橙装備で繋ぐ。</div>
+        <div style="color:#e2e8f0; margin-bottom:4px;"><strong>2. メインコアチップの重複禁止：</strong>パーティ内で<strong>「漁獲」</strong>と<strong>「御風」</strong>は各1名のみ装備可能（重複するとクールタイム共有・効果競合が発生）。強化優先順位は <strong style="color:#38bdf8;">漁獲 ＞ 石化 ＞ 雷蟄 ＞ 御風／氷寒</strong>。</div>
+        <div style="color:#e2e8f0;"><strong>3. 勲章（バッジ）選択の原則：</strong><strong>有効効果 ＞ レアリティ ＞ レベル</strong>。序盤のサポーター勲章はLv.65で止め、経験値素材はメインアタッカーとメインタンクに全振りする。</div>
+      </div>
+      <div class="btn-row" id="heroFilterRow" style="margin-bottom:10px;">
+        <button id="fHeroAll" class="primary" onclick="filterHeroes('全部', this)">全部 (14)</button>
+        <button id="fHeroDps" onclick="filterHeroes('輸出', this)">一、核心輸出 (5)</button>
+        <button id="fHeroTank" onclick="filterHeroes('坦克', this)">二、前排坦克 (6)</button>
+        <button id="fHeroSup" onclick="filterHeroes('輔助', this)">三、輔助控場 (3)</button>
+      </div>
+      <div id="heroListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </section>
   <section>
     <h2 style="margin-bottom:0; cursor:pointer;" onclick="const b=document.getElementById('starGuideBox'),t=document.getElementById('btnStarToggle'),h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合閱讀 ▲'):(currentLang==='ja'?'開く ▼':'展開閱讀 ▼');">
       <span class="lang-zh">⭐ 角色升星碎片與停手星級攻略</span>
@@ -274,7 +366,6 @@
       </div>
     </div>
   </section>
-  <!-- S4 賽季環境、商船排程與海獸養成攻略（雙語版） -->
   <section>
     <h2 style="margin-bottom:0; cursor:pointer;" onclick="const b=document.getElementById('s4GuideBox'),t=document.getElementById('btnS4Toggle'),h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合閱讀 ▲'):(currentLang==='ja'?'開く ▼':'展開閱讀 ▼');">
       <span class="lang-zh">🔥 S4 賽季環境、商船排程與海獸養成</span>
@@ -344,7 +435,6 @@
       </div>
     </div>
   </section>
-  <!-- ① 升星碎片缺口計算機 ＆ ② 幸運轉盤保底計算機 -->
   <section>
     <h2 style="margin-bottom:0; cursor:pointer;" onclick="const b=document.getElementById('calcToolsBox'),t=document.getElementById('btnCalcToolsToggle'),h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合工具 ▲'):(currentLang==='ja'?'開く ▼':'展開計算 ▼');">
       <span class="lang-zh">🧮 實用資源計算機（升星碎片缺口 / 幸運轉盤保底）</span>
@@ -392,9 +482,9 @@
           <span class="lang-zh">⚡ 計算升星所需碎片與缺口</span>
           <span class="lang-ja" style="display:none;">⚡ 星上げ必要欠片数を計算</span>
         </button>
-
         <div id="starCalcResult" style="background:rgba(251,191,36,0.12); border-left:3px solid #fbbf24; padding:8px 10px; border-radius:6px; color:#fde68a; line-height:1.5;"></div>
       </div>
+
       <div style="background:#0f172a; border:1px solid var(--card-border); border-radius:10px; padding:12px;">
         <div style="color:#38bdf8; font-weight:700; margin-bottom:8px;">
           <span class="lang-zh">🎡 2. 幸運轉盤囤貨保底計算機（單抽 100 鑽）</span>
@@ -414,13 +504,11 @@
           <span class="lang-zh">⚡ 計算轉盤可抽次數與保底差額</span>
           <span class="lang-ja" style="display:none;">⚡ ルーレット回数・天井不足分を計算</span>
         </button>
-
         <div id="wheelCalcResult" style="background:rgba(56,189,248,0.12); border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e0f2fe; line-height:1.5;"></div>
       </div>
     </div>
   </section>
 
-  <!-- 匯出圖片彈窗 -->
   <div id="exportModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <div style="font-weight:bold; color:var(--primary);" data-i18n="modalTip">長按下方圖片即可儲存至相簿</div>
@@ -431,48 +519,26 @@
   <script>
     const I18N = {
       zh: {
-        title: "黃金梅利號｜ 6×6 補給自動排列",
-        subtitle: "⚓ 聯盟專屬工具｜黃金梅利號",
-        secImg: "📷 遊戲背包截圖對照板（免切畫面）",
-        btnImport: "＋ 匯入背包截圖",
-        btnCrop: "✂ 裁剪重點區域",
-        btnToggle: "收合 / 展開截圖",
-        btnRemove: "移除此張",
-        sec1: "1. 點選新增補給（固定朝向）",
-        sec2: "2. 待選清單（設為必放將固定同色優先排列）",
-        btnCalc: "⚡ 計算 36 格全滿擺法",
-        btnClear: "清空",
-        msgInit: "請先點選上方補給形狀再按計算",
-        msgNoSol: "❌ 找不到包含所有必放件且塞滿 36 格的組合！",
-        msgFound: "✅ 成功找到以下 36 格全滿擺法（金色★為必放）！",
-        btnPrev: "◀ 上一組",
-        btnNext: "下一組 ▶",
-        btnExport: "🖼 生成擺法圖片（含編號對照表）",
-        modalTip: "長按下方圖片即可儲存至相簿",
-        btnClose: "關閉視窗",
-        countFmt: (n) => "已選 " + n + " / 15 件"
+        title: "黃金梅利號｜ 6×6 補給自動排列", subtitle: "⚓ 聯盟專屬工具｜黃金梅利號",
+        secImg: "📷 遊戲背包截圖對照板（免切畫面）", btnImport: "＋ 匯入背包截圖",
+        btnCrop: "✂ 裁剪重點區域", btnToggle: "收合 / 展開截圖", btnRemove: "移除此張",
+        sec1: "1. 點選新增補給（固定朝向）", sec2: "2. 待選清單（設為必放將固定同色優先排列）",
+        btnCalc: "⚡ 計算 36 格全滿擺法", btnClear: "清空",
+        msgInit: "請先點選上方補給形狀再按計算", msgNoSol: "❌ 找不到包含所有必放件且塞滿 36 格的組合！",
+        msgFound: "✅ 成功找到以下 36 格全滿擺法（金色★為必放）！", btnPrev: "◀ 上一組", btnNext: "下一組 ▶",
+        btnExport: "🖼 生成擺法圖片（含編號對照表）", modalTip: "長按下方圖片即可儲存至相簿",
+        btnClose: "關閉視窗", countFmt: (n) => "已選 " + n + " / 15 件"
       },
       ja: {
-        title: "ゴーイングメリー号｜ 6×6 補給自動配置",
-        subtitle: "⚓ 同盟専用ツール｜ゴーイングメリー号",
-        secImg: "📷 バッグスクショ比較ボード",
-        btnImport: "＋ スクショ読込",
-        btnCrop: "✂ 範囲トリミング",
-        btnToggle: "表示 / 非表示",
-        btnRemove: "画像削除",
-        sec1: "1. 補給パーツを追加（向き固定）",
-        sec2: "2. 選択リスト（必須パーツは同色固定）",
-        btnCalc: "⚡ 36マス完全配置を計算",
-        btnClear: "クリア",
-        msgInit: "上のパーツを選択してから計算を押してください",
-        msgNoSol: "❌ 必須パーツを含む36マス完全配置が見つかりません",
-        msgFound: "✅ 36マス完全配置が見つかりました（金色★は必須）！",
-        btnPrev: "◀ 前へ",
-        btnNext: "次へ ▶",
-        btnExport: "🖼 配置画像を生成（番号一覧表付き）",
-        modalTip: "画像を長押ししてアルバムに保存",
-        btnClose: "閉じる",
-        countFmt: (n) => "選択中 " + n + " / 15 個"
+        title: "ゴーイングメリー号｜ 6×6 補給自動配置", subtitle: "⚓ 同盟専用ツール｜ゴーイングメリー号",
+        secImg: "📷 バッグスクショ比較ボード", btnImport: "＋ スクショ読込",
+        btnCrop: "✂ 範囲トリミング", btnToggle: "表示 / 非表示", btnRemove: "画像削除",
+        sec1: "1. 補給パーツを追加（向き固定）", sec2: "2. 選択リスト（必須パーツは同色固定）",
+        btnCalc: "⚡ 36マス完全配置を計算", btnClear: "クリア",
+        msgInit: "上のパーツを選択してから計算を押してください", msgNoSol: "❌ 必須パーツを含む36マス完全配置が見つかりません",
+        msgFound: "✅ 36マス完全配置が見つかりました（金色★は必須）！", btnPrev: "◀ 前へ", btnNext: "次へ ▶",
+        btnExport: "🖼 配置画像を生成（番号一覧表付き）", modalTip: "画像を長押ししてアルバムに保存",
+        btnClose: "閉じる", countFmt: (n) => "選択中 " + n + " / 15 個"
       }
     };
 
@@ -503,7 +569,6 @@
       "威懾": { cat: "五、破除與壓制／威懾類高階詞條", desc: "高階壓制向詞條之一，通常用於對敵方施加壓力、削弱對手發揮或提高對抗優勢。" },
       "壓制": { cat: "五、破除與壓制／威懾類高階詞條", desc: "高階壓制向詞條之一，偏向在屬性或戰場對抗上壓制對手，是高階養成常見的核心詞條方向。" }
     };
-
     const STAT_INFO_JA = {
       "生命": { name: "HP（生命）", cat: "一、基礎・攻撃・耐久ステータス", desc: "最大HP。キャラクターが耐えられる総ダメージ量と生存ラインを決定し、0になると戦闘不能になる。" },
       "攻擊": { name: "攻撃力", cat: "一、基礎・攻撃・耐久ステータス", desc: "物理・通常攻撃などの基礎火力および一部スキルのダメージ倍率に影響する。" },
@@ -735,6 +800,15 @@
           const itemIdx = sol[r][c], cell = document.createElement('div'); cell.className = 'cell';
           if (itemIdx !== -1) {
             const it = selectedItems[itemIdx]; cell.style.background = getItemColor(itemIdx);
+            cell.textContent = (it && it.must ? '★' : '#') + (itemIdx + 1);
+          }
+          board.appendChild(cell);
+        }
+      }
+      document.getElementById('solCounter').textContent = (idx + 1) + ' / ' + solutions.length;
+    }
+    function prevSol() { if (solutions.length) { currentSolIdx = (currentSolIdx - 1 + solutions.length) % solutions.length; renderSolution(currentSolIdx); } }
+    function nextSol() { if (solutions.length) { currentSolIdx = (currentSolIdx + 1) % solutions.length; renderSolution(currentSolIdx); } }
     let imgList = [], curImgIdx = 0, cropStep = 0, p1 = null, cropRect = null, isMovingBox = false, moveOffset = { x: 0, y: 0 }, tapStart = null;
     function handleFile(e) {
       const files = Array.from(e.target.files); if (!files.length) return;
@@ -838,7 +912,6 @@
     cropBox.addEventListener('pointerup', (e) => {
       if (isMovingBox) { isMovingBox = false; cropBox.releasePointerCapture(e.pointerId); }
     });
-
     function exportImage() {
       const sol = solutions[currentSolIdx], usedIndices = [];
       if (sol) {
@@ -950,7 +1023,6 @@
         box.appendChild(card);
       });
     }
-
     const STAR_STEPS = {};
     STAR_STEPS.blue = new Array(5, 5, 15, 45, 90, 160, 80, 95, 110, 125, 140);
     STAR_STEPS.purple = new Array(8, 8, 30, 85, 180, 330, 170, 200, 230, 260, 290);
@@ -958,77 +1030,53 @@
     STAR_STEPS.red = new Array(15, 15, 55, 175, 390, 720, 360, 420, 480, 540, 600);
 
     function calcStarNeed() {
-      const r = document.getElementById('starRarity').value;
-      const cur = parseInt(document.getElementById('starCur').value, 10);
-      const tgt = parseInt(document.getElementById('starTarget').value, 10);
-      const owned = Math.max(0, parseInt(document.getElementById('starOwned').value || '0', 10));
-      const box = document.getElementById('starCalcResult');
+      const rEl = document.getElementById('starRarity'), curEl = document.getElementById('starCur'), tgtEl = document.getElementById('starTarget'), ownEl = document.getElementById('starOwned'), box = document.getElementById('starCalcResult');
+      if (!rEl || !curEl || !tgtEl || !ownEl || !box) return;
+      const r = rEl.value, cur = parseInt(curEl.value, 10), tgt = parseInt(tgtEl.value, 10), owned = Math.max(0, parseInt(ownEl.value || '0', 10));
       const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
-      if (cur >= tgt) {
-        box.textContent = isJa ? '⚠ 目標星数は現在の星数より高く設定してください！' : '⚠ 目標星級必須高於目前星級！';
-        return;
-      }
+      box.textContent = '';
+      if (cur >= tgt) { box.textContent = isJa ? '⚠ 目標星数は現在の星数より高く設定してください！' : '⚠ 目標星級必須高於目前星級！'; return; }
       let need = 0;
       for (let s = cur + 1; s <= tgt; s++) need += STAR_STEPS[r][s];
       const diff = Math.max(0, need - owned);
-      const screwNote = tgt >= 6
-        ? (isJa ? '（★6以上への昇格には別途「黄色／赤色ネジ」が必要です）' : '（升 6 星以上需額外準備黃色／紅色螺絲）')
-        : (isJa ? '（★5までは欠片のみで昇格可能）' : '（5 星以前僅需碎片，免螺絲）');
-      box.innerHTML = isJa
-        ? '必要総欠片数：<strong>' + need.toLocaleString() + ' 枚</strong>｜あと <strong style="color:#f87171;font-size:1.05rem;">' + diff.toLocaleString() + ' 枚</strong> 不足<br><span style="font-size:0.8rem;color:#cbd5e1;">' + screwNote + '</span>'
-        : '區間總需碎片：<strong>' + need.toLocaleString() + ' 片</strong>｜還差 <strong style="color:#f87171;font-size:1.05rem;">' + diff.toLocaleString() + ' 片</strong><br><span style="font-size:0.8rem;color:#cbd5e1;">' + screwNote + '</span>';
+      const screwNote = tgt >= 6 ? (isJa ? '（★6以上への昇格には別途「黄色／赤色ネジ」が必要です）' : '（升 6 星以上需額外準備黃色／紅色螺絲）') : (isJa ? '（★5までは欠片のみで昇格可能）' : '（5 星以前僅需碎片，免螺絲）');
+      const l1 = document.createElement('div'); l1.style.fontWeight = '700';
+      l1.textContent = isJa ? '必要総欠片数：' + need.toLocaleString() + ' 枚｜あと ' + diff.toLocaleString() + ' 枚 不足' : '區間總需碎片：' + need.toLocaleString() + ' 片｜還差 ' + diff.toLocaleString() + ' 片';
+      const l2 = document.createElement('div'); l2.style.cssText = 'font-size:0.82rem; color:#cbd5e1; margin-top:3px;'; l2.textContent = screwNote;
+      box.appendChild(l1); box.appendChild(l2);
     }
 
     function calcWheelNeed() {
-      const tix = Math.max(0, parseInt(document.getElementById('wheelTickets').value || '0', 10));
-      const gems = Math.max(0, parseInt(document.getElementById('wheelGems').value || '0', 10));
-      const totalPulls = tix + Math.floor(gems / 100);
-      const box = document.getElementById('wheelCalcResult');
-      const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
-      const need200 = Math.max(0, 200 - totalPulls);
-      const need400 = Math.max(0, 400 - totalPulls);
+      const tixEl = document.getElementById('wheelTickets'), gemEl = document.getElementById('wheelGems'), box = document.getElementById('wheelCalcResult');
+      if (!tixEl || !gemEl || !box) return;
+      const tix = Math.max(0, parseInt(tixEl.value || '0', 10)), gems = Math.max(0, parseInt(gemEl.value || '0', 10));
+      const totalPulls = tix + Math.floor(gems / 100), isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
+      const need200 = Math.max(0, 200 - totalPulls), need400 = Math.max(0, 400 - totalPulls);
       box.textContent = '';
-      const line1 = document.createElement('div');
-      line1.textContent = isJa
-        ? '合計可能回数：' + totalPulls + ' 連（券 ' + tix + ' + ダイヤ換算 ' + Math.floor(gems / 100) + '）'
-        : '目前總計可抽：' + totalPulls + ' 抽（轉盤券 ' + tix + ' + 鑽石折算 ' + Math.floor(gems / 100) + ' 抽）';
-      line1.style.fontWeight = '700';
-      const line2 = document.createElement('div');
-      line2.textContent = isJa
-        ? '• 200連天井（コア欠片）まで：' + (need200 === 0 ? '✅ 達成済み！' : 'あと ' + need200 + ' 連（' + (need200 * 100).toLocaleString() + ' ダイヤ）')
-        : '• 距離 200 抽保底（核心碎片）：' + (need200 === 0 ? '✅ 已達標！' : '還差 ' + need200 + ' 抽（約 ' + (need200 * 100).toLocaleString() + ' 鑽）');
-      const line3 = document.createElement('div');
-      line3.textContent = isJa
-        ? '• 400連天井（S2以降陣法）まで：' + (need400 === 0 ? '✅ 達成済み！' : 'あと ' + need400 + ' 連（' + (need400 * 100).toLocaleString() + ' ダイヤ）')
-        : '• 距離 400 抽保底（S2後陣法）：' + (need400 === 0 ? '✅ 已達標！' : '還差 ' + need400 + ' 抽（約 ' + (need400 * 100).toLocaleString() + ' 鑽）');
-      box.appendChild(line1);
-      box.appendChild(line2);
-      box.appendChild(line3);
+      const l1 = document.createElement('div'); l1.style.fontWeight = '700';
+      l1.textContent = isJa ? '合計可能回数：' + totalPulls + ' 連（券 ' + tix + ' + ダイヤ換算 ' + Math.floor(gems / 100) + '）' : '目前總計可抽：' + totalPulls + ' 抽（轉盤券 ' + tix + ' + 鑽石折算 ' + Math.floor(gems / 100) + ' 抽）';
+      const l2 = document.createElement('div');
+      l2.textContent = isJa ? '• 200連天井（コア欠片）まで：' + (need200 === 0 ? '✅ 達成済み！' : 'あと ' + need200 + ' 連（' + (need200 * 100).toLocaleString() + ' ダイヤ）') : '• 距離 200 抽保底（核心碎片）：' + (need200 === 0 ? '✅ 已達標！' : '還差 ' + need200 + ' 抽（約 ' + (need200 * 100).toLocaleString() + ' 鑽）');
+      const l3 = document.createElement('div');
+      l3.textContent = isJa ? '• 400連天井（S2以降陣法）まで：' + (need400 === 0 ? '✅ 達成済み！' : 'あと ' + need400 + ' 連（' + (need400 * 100).toLocaleString() + ' ダイヤ）') : '• 距離 400 抽保底（S2後陣法）：' + (need400 === 0 ? '✅ 已達標！' : '還差 ' + need400 + ' 抽（約 ' + (need400 * 100).toLocaleString() + ' 鑽）');
+      box.appendChild(l1); box.appendChild(l2); box.appendChild(l3);
     }
 
     function savePreset(slot) {
       if (!selectedItems.length) { alert(currentLang === 'ja' ? '先にパーツを選択してください！' : '請先在待選清單加入方塊再儲存！'); return; }
-      try {
-        localStorage.setItem('merry_supply_preset_' + slot, JSON.stringify(selectedItems));
-        alert(currentLang === 'ja' ? '✔ セット' + slot + 'に保存しました！' : '✔ 已將目前 ' + selectedItems.length + ' 件補給存為「組合 ' + slot + '」！');
-      } catch (e) {}
+      try { localStorage.setItem('merry_supply_preset_' + slot, JSON.stringify(selectedItems)); alert(currentLang === 'ja' ? '✔ セット' + slot + 'に保存しました！' : '✔ 已將目前 ' + selectedItems.length + ' 件補給存為「組合 ' + slot + '」！'); } catch (e) {}
     }
-
     function loadPreset(slot) {
       try {
         const raw = localStorage.getItem('merry_supply_preset_' + slot);
         if (!raw) { alert(currentLang === 'ja' ? '保存されたデータがありません！' : '組合 ' + slot + ' 尚未儲存任何配置！'); return; }
-        selectedItems = JSON.parse(raw);
-        renderSelectedList();
-        solveBoard();
+        selectedItems = JSON.parse(raw); renderSelectedList(); solveBoard();
       } catch (e) {}
     }
 
     function updateDailyBanner() {
-      const bar = document.getElementById('dailyEventBar');
-      if (!bar) return;
-      const day = new Date().getDay();
-      const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
+      const bar = document.getElementById('dailyEventBar'); if (!bar) return;
+      const day = new Date().getDay(), isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
       const mapZh = {
         0: '📢 今日重點（週日）：遠征副本檢查、試煉掃蕩與聯盟互助點滿！',
         1: '🐬 今日重點（週一）：【海豚世界 BOSS】開啟日！別忘記打滿拿鑽石與成就獎勵！',
@@ -1047,48 +1095,35 @@
         5: '🦈 本日の予定（金曜）：【サメワールドBOSS】開催日！48時間リセットの遠征ダンジョンも確認！',
         6: '📢 本日の予定（土曜）：試練掃討・ワールドBOSS・同盟情報採集を忘れずに消化しよう！'
       };
-      bar.style.fontWeight = '600';
-      bar.textContent = isJa ? mapJa[day] : mapZh[day];
+      bar.style.fontWeight = '600'; bar.textContent = isJa ? mapJa[day] : mapZh[day];
     }
+
     function getTodayStr() {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
-
     function showCheckinPopup() {
       try { if (localStorage.getItem('merry_checkin_hide_date') === getTodayStr()) return; } catch (e) {}
       const old = document.getElementById('checkinModal'); if (old) old.remove();
       const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
-      const overlay = document.createElement('div');
-      overlay.id = 'checkinModal';
+      const overlay = document.createElement('div'); overlay.id = 'checkinModal';
       overlay.style.cssText = 'display:flex;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:9999;align-items:center;justify-content:center;padding:16px;';
-      const box = document.createElement('div');
-      box.style.cssText = 'background:#1e293b;border:2px solid #f59e0b;border-radius:14px;padding:22px 18px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.7);';
-      const title = document.createElement('div');
-      title.style.cssText = 'font-size:1.25rem;font-weight:800;color:#fbbf24;margin-bottom:10px;';
+      const box = document.createElement('div'); box.style.cssText = 'background:#1e293b;border:2px solid #f59e0b;border-radius:14px;padding:22px 18px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.7);';
+      const title = document.createElement('div'); title.style.cssText = 'font-size:1.25rem;font-weight:800;color:#fbbf24;margin-bottom:10px;';
       title.textContent = isJa ? '📅 毎日チェックインのお知らせ' : '📅 每日官網打卡提醒';
-      const desc = document.createElement('div');
-      desc.style.cssText = 'font-size:0.98rem;color:#e2e8f0;margin-bottom:16px;line-height:1.55;';
+      const desc = document.createElement('div'); desc.style.cssText = 'font-size:0.98rem;color:#e2e8f0;margin-bottom:16px;line-height:1.55;';
       desc.textContent = isJa ? '本日の公式サイトチェックインはお済みですか？下のボタンから報酬を受け取りましょう！' : '今天還沒領取官網每日打卡獎勵嗎？點擊下方按鈕前往中心完成打卡！';
-      const goBtn = document.createElement('button');
-      goBtn.type = 'button';
+      const goBtn = document.createElement('button'); goBtn.type = 'button';
       goBtn.style.cssText = 'width:100%;background:#f59e0b;color:#0f172a;font-weight:800;font-size:1.05rem;padding:11px;border-radius:9px;margin-bottom:14px;cursor:pointer;border:none;';
       goBtn.textContent = isJa ? '毎日チェックインへ ↗' : '前往官網每日打卡 ↗';
-      const lbl = document.createElement('label');
-      lbl.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.92rem;color:#fde68a;cursor:pointer;margin-bottom:14px;user-select:none;';
-      const chk = document.createElement('input');
-      chk.type = 'checkbox'; chk.style.cssText = 'width:17px;height:17px;accent-color:#f59e0b;cursor:pointer;';
+      const lbl = document.createElement('label'); lbl.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.92rem;color:#fde68a;cursor:pointer;margin-bottom:14px;user-select:none;';
+      const chk = document.createElement('input'); chk.type = 'checkbox'; chk.style.cssText = 'width:17px;height:17px;accent-color:#f59e0b;cursor:pointer;';
       lbl.appendChild(chk); lbl.appendChild(document.createTextNode(isJa ? '本日はチェックイン済み（今日は再表示しない）' : '今日已打卡，今日不再提醒'));
-      const closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
+      const closeBtn = document.createElement('button'); closeBtn.type = 'button';
       closeBtn.style.cssText = 'width:100%;background:#334155;color:#f8fafc;padding:9px;border-radius:8px;font-size:0.92rem;cursor:pointer;border:none;';
       closeBtn.textContent = isJa ? '閉じる' : '關閉視窗';
-      const closeFn = () => {
-        if (chk.checked) { try { localStorage.setItem('merry_checkin_hide_date', getTodayStr()); } catch (e) {} }
-        overlay.remove();
-      };
-      goBtn.onclick = () => { window.open('https://www.gamermall.net' + '/global/flot/recharge', '_blank'); closeFn(); };
-
+      const closeFn = () => { if (chk.checked) { try { localStorage.setItem('merry_checkin_hide_date', getTodayStr()); } catch (e) {} } overlay.remove(); };
+      goBtn.onclick = () => { window.open('https://www.' + 'gamermall.net/global/flot/recharge', '_blank'); closeFn(); };
       closeBtn.onclick = closeFn;
       box.appendChild(title); box.appendChild(desc); box.appendChild(goBtn); box.appendChild(lbl); box.appendChild(closeBtn);
       overlay.appendChild(box); document.body.appendChild(overlay);
