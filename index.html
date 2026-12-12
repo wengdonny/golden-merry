@@ -6,83 +6,78 @@
 <title>黃金梅利號｜6×6 補給自動排列</title>
 <style>
   *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans JP",sans-serif;background:#0f172a;color:#f8fafc;padding:12px;max-width:960px;margin:auto;padding-bottom:84px}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-  .badge{display:inline-block;background:#f59e0b22;color:#fbbf24;padding:6px 14px;border-radius:20px;font-weight:800;font-size:14px;border:1px solid #f59e0b44}
-  .lang-switch{display:inline-flex;background:#1e293b;border:1px solid #334155;border-radius:20px;padding:3px;gap:2px}
-  .lbtn{background:transparent;color:#94a3b8;border:0;padding:5px 12px;border-radius:16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans JP",sans-serif;background:#0f172a;color:#f8fafc;padding:12px;max-width:720px;margin:auto;padding-bottom:32px}
+  
+  /* 頂部標題與雙語切換（放大版） */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .badge{display:inline-block;background:#f59e0b22;color:#fbbf24;padding:8px 14px;border-radius:22px;font-weight:800;font-size:15px;border:1px solid #f59e0b55}
+  .lang-switch{display:inline-flex;background:#1e293b;border:1px solid #334155;border-radius:22px;padding:4px;gap:3px}
+  .lbtn{background:transparent;color:#94a3b8;border:0;padding:7px 14px;border-radius:18px;font-size:14px;font-weight:800;cursor:pointer;transition:all .15s}
   .lbtn.on{background:#fbbf24;color:#0f172a}
 
-  /* 頂部雙頁籤切換列 */
-  .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .mtab{background:#1e293b;color:#94a3b8;border:2px solid #334155;border-radius:12px;padding:11px 8px;font-size:15px;font-weight:800;cursor:pointer;transition:all .15s}
-  .mtab.on{background:#38bdf822;color:#38bdf8;border-color:#38bdf8}
+  /* 主分頁切換（超大觸控按鈕） */
+  .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .mtab{background:#1e293b;color:#94a3b8;border:2px solid #334155;padding:14px 8px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;text-align:center;transition:all .15s}
+  .mtab.on{background:#0284c7;color:#fff;border-color:#38bdf8;box-shadow:0 4px 12px rgba(2,132,199,0.35)}
 
-  h2{margin:0 0 10px;font-size:16px;color:#e2e8f0}
-  .panel{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{margin:0 0 12px;font-size:18px;color:#f1f5f9;line-height:1.35}
+  .panel{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;margin-bottom:14px}
 
-  /* 加大版 19 種方塊選取按鈕（4欄排列，圖示與文字更清晰好點） */
-  .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  @media(min-width:600px){.shapes{grid-template-columns:repeat(5,1fr);gap:10px}}
-  .sbtn{background:#0f172a;border:1.5px solid #334155;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#e2e8f0;font-size:13px;font-weight:700;transition:border-color .15s,transform .1s}
+  /* 1. 方塊選擇網格（手機版 3 欄超大按鈕） */
+  .shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(min-width:520px){.shapes{grid-template-columns:repeat(5,1fr)}}
+  .sbtn{background:#0f172a;border:2px solid #334155;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#f8fafc;font-size:15px;font-weight:700;min-height:82px;transition:border-color .15s,transform .1s}
   .sbtn:active{transform:scale(0.95);border-color:#fbbf24;background:#1e293b}
   .sbtn.disabled{opacity:0.35;pointer-events:none}
-  .mini{display:grid;grid-template-columns:repeat(4,10px);grid-template-rows:repeat(4,10px);gap:1.5px;margin-bottom:6px}
-  .mc{width:10px;height:10px;border-radius:2px;background:transparent}
+  .mini{display:grid;grid-template-columns:repeat(4,11px);grid-template-rows:repeat(4,11px);gap:2px;margin-bottom:6px}
+  .mc{width:11px;height:11px;border-radius:2px;background:transparent}
   .mc.on{background:#38bdf8}
 
-  /* 加大版待選補給清單卡片 */
+  /* 2. 待選清單卡片（單欄超大字體與觸控區） */
   .cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-  @media(min-width:540px){.cards{grid-template-columns:repeat(2,1fr);gap:10px}}
-  .card{background:#0f172a;border:1.5px solid #334155;border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:center}
-  .card.must{border-color:#f59e0b;background:#f59e0b15}
-  .card-left{display:flex;flex-direction:column;align-items:center;min-width:52px}
-  .card-num{color:#fbbf24;font-size:14px;font-weight:800;margin-bottom:4px}
-  .card-mini{display:grid;grid-template-columns:repeat(4,9px);grid-template-rows:repeat(4,9px);gap:1.5px}
-  .card-mini .mc{width:9px;height:9px}
-  select{width:100%;padding:8px 10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #475569;font-size:16px;margin-bottom:8px;font-weight:600}
+  .card{background:#0f172a;border:2px solid #334155;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
+  .card.must{border-color:#f59e0b;background:#f59e0b18}
+  .card-left{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;background:#1e293b;padding:8px 6px;border-radius:10px}
+  .card-num{color:#fbbf24;font-size:16px;font-weight:900;margin-bottom:4px}
+  select{width:100%;padding:10px 12px;border-radius:10px;background:#1e293b;color:#fff;border:1px solid #475569;font-size:17px;font-weight:700;margin-bottom:8px;min-height:44px}
   .row{display:flex;gap:8px}
-  .btn{flex:1;padding:9px 6px;border-radius:8px;border:0;font-size:13px;font-weight:800;cursor:pointer}
-  .bmust{background:#334155;color:#cbd5e1}
+  .btn{flex:1;padding:11px 8px;border-radius:10px;border:0;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}
+  .bmust{background:#334155;color:#e2e8f0}
   .bmust.on{background:#f59e0b;color:#0f172a}
-  .bdel{background:#ef444425;color:#f87171}
+  .bdel{background:#ef444428;color:#fca5a5;border:1px solid #ef444444}
 
+  /* 操作按鈕（超大高對比） */
   .act{display:flex;gap:10px;margin:14px 0 4px}
-  .solve{flex:2.2;background:#10b981;color:#0f172a;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
-  .clear{flex:1;background:#334155;color:#fff;padding:13px;border:0;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+  .solve{flex:2.2;background:#10b981;color:#0f172a;padding:15px 12px;border:0;border-radius:12px;font-size:18px;font-weight:900;cursor:pointer;min-height:54px}
+  .clear{flex:1;background:#334155;color:#fff;padding:15px 10px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;min-height:54px}
 
-  /* 第 2 頁籤：超大數字 6x6 棋盤與下方顏色編號對照表 */
-  .board-wrap{max-width:360px;margin:10px auto}
-  .board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#0f172a;padding:8px;border-radius:14px;border:2px solid #334155;aspect-ratio:1/1;width:100%}
-  .cell{background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:clamp(18px, 6vw, 26px);text-shadow:0 2px 4px rgba(0,0,0,0.75);letter-spacing:-0.5px}
+  /* 6x6 結果棋盤（超大編號 + 下方對照卡） */
+  .stat-msg{text-align:center;font-weight:800;color:#38bdf8;font-size:16px;margin-bottom:10px;line-height:1.4}
+  .board-wrap{max-width:420px;margin:0 auto}
+  .board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#0f172a;padding:8px;border-radius:14px;border:2px solid #475569;aspect-ratio:1/1;width:100%}
+  .cell{background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-align:center;text-shadow:0 2px 4px rgba(0,0,0,0.85)}
+  .c-num{font-size:clamp(20px, 6vw, 28px);letter-spacing:-0.5px}
 
-  .nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
-  .nbtn{background:#334155;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+  .nbtn{background:#334155;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;min-height:46px}
 
-  /* 顏色編號對照卡 */
-  .legend-title{font-size:14px;font-weight:800;color:#cbd5e1;margin:14px 0 8px}
-  .legend-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-  @media(min-width:600px){.legend-grid{grid-template-columns:repeat(3,1fr)}}
-  .leg-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px}
-  .leg-dot{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;flex-shrink:0;text-shadow:0 1px 2px rgba(0,0,0,0.7)}
-  .leg-info{min-width:0;font-size:13px;font-weight:700;color:#f8fafc;line-height:1.25}
-  .leg-sub{font-size:11px;color:#94a3b8;font-weight:600}
+  /* 顏色編號對照表（大字易讀） */
+  .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+  @media(max-width:380px){.legend{grid-template-columns:1fr}}
+  .leg-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px}
+  .leg-dot{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;flex-shrink:0;text-shadow:0 1px 2px rgba(0,0,0,0.7)}
+  .leg-txt{font-size:15px;font-weight:700;color:#f1f5f9;line-height:1.25}
+  .leg-sub{font-size:13px;color:#94a3b8;font-weight:600}
 
   /* 一鍵生成圖片區塊 */
-  .img-btn{width:100%;margin-top:12px;background:#8b5cf6;color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
-  .img-box{margin-top:12px;text-align:center;background:#0f172a;padding:12px;border-radius:12px;border:1.5px dashed #8b5cf6;display:none}
-  .img-box img{max-width:100%;border-radius:10px;display:block;margin:0 auto 8px}
-  .img-tip{font-size:13px;color:#c4b5fd;font-weight:700}
-
-  /* 底部固定快捷列 */
-  .dock{position:fixed;bottom:0;left:0;right:0;background:#0f172af2;backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 12px;display:flex;gap:8px;z-index:90;max-width:960px;margin:auto}
-  .dock button{flex:1;padding:11px 6px;border-radius:10px;border:0;font-size:14px;font-weight:800;cursor:pointer}
-  .d-edit{background:#334155;color:#f8fafc}
-  .d-run{background:#10b981;color:#0f172a}
-  .d-res{background:#38bdf8;color:#0f172a}
+  .img-btn{width:100%;margin-top:12px;background:#8b5cf6;color:#fff;border:0;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;min-height:50px}
+  .img-box{margin-top:12px;text-align:center;display:none;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #475569}
+  .img-box img{max-width:100%;border-radius:10px;border:1px solid #64748b}
+  .img-tip{color:#fbbf24;font-size:14px;font-weight:700;margin-bottom:8px}
 </style>
 </head>
 <body>
+
 <div class="topbar">
   <div class="badge" id="ui-badge">⚓ 聯盟專屬工具｜黃金梅利號</div>
   <div class="lang-switch">
@@ -91,65 +86,50 @@
   </div>
 </div>
 
-<!-- 頂部雙頁籤切換 -->
 <div class="main-tabs">
-  <button class="mtab on" id="tab-select" onclick="switchPage('select')">1. 選方塊清單</button>
-  <button class="mtab" id="tab-result" onclick="switchPage('result')">2. 看 6×6 擺法圖</button>
+  <button class="mtab on" id="tab-pick" onclick="switchTab('pick')">1. 選方塊清單</button>
+  <button class="mtab" id="tab-res" onclick="switchTab('res')">2. 看 6×6 擺法圖</button>
 </div>
 
-<!-- 第 1 頁：選擇方塊與待選清單（加大好點版） -->
-<div id="page-select">
+<!-- 分頁 1：選方塊與清單 -->
+<div id="view-pick">
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
       <h2 style="margin:0" id="ui-step1">點選新增補給（不旋轉）</h2>
-      <span id="cnt" style="color:#fbbf24;font-weight:800;font-size:14px;white-space:nowrap">已選 0 / 15 件</span>
+      <span id="cnt" style="color:#fbbf24;font-weight:800;font-size:15px;white-space:nowrap">0 / 15 件</span>
     </div>
     <div class="shapes" id="shapes"></div>
   </div>
 
   <div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h2 style="margin:0" id="ui-step2">待選補給清單（優先湊滿 36 格）</h2>
-      <button class="clear" style="flex:none;padding:6px 12px;font-size:13px;border-radius:8px" id="ui-clear" onclick="clearAll()">清空</button>
-    </div>
-    <div id="empty-hint" style="text-align:center;color:#64748b;font-size:14px;padding:18px 0">尚未加入方塊，請點擊上方形狀新增</div>
+    <h2 id="ui-step2">待選清單（優先湊滿 36 格 / 9 件）</h2>
     <div class="cards" id="cards"></div>
     <div class="act">
-      <button class="solve" id="ui-solve" onclick="runSolve(true)">⚡ 自動計算最佳塞滿擺法</button>
+      <button class="solve" id="ui-solve" onclick="runSolve()">⚡ 計算最佳擺法</button>
+      <button class="clear" id="ui-clear" onclick="clearAll()">清空</button>
     </div>
   </div>
 </div>
 
-<!-- 第 2 頁：超大數字 6x6 棋盤與對照表 -->
-<div id="page-result" style="display:none">
+<!-- 分頁 2：6x6 結果與對照表 -->
+<div id="view-res" style="display:none">
   <div class="panel">
-    <div id="stat" style="text-align:center;font-weight:800;color:#38bdf8;font-size:15px">請先選取方塊並按計算</div>
+    <div class="stat-msg" id="stat">請先在「1. 選方塊清單」選擇補給</div>
     <div class="board-wrap">
       <div class="board" id="board"></div>
     </div>
     <div class="nav" id="nav" style="display:none">
       <button class="nbtn" id="ui-prev" onclick="step(-1)">◀ 上一組</button>
-      <span id="idx" style="font-weight:800;color:#fbbf24;font-size:14px">1 / 1</span>
+      <span id="idx" style="font-weight:800;color:#fbbf24;font-size:15px">1 / 1</span>
       <button class="nbtn" id="ui-next" onclick="step(1)">下一組 ▶</button>
     </div>
-
-    <div id="legend-wrap" style="display:none">
-      <div class="legend-title" id="ui-leg-title">🎨 顏色編號對照表（對應上方棋盤數字）</div>
-      <div class="legend-grid" id="legend"></div>
-      <button class="img-btn" id="ui-gen-img" onclick="makeImage()">🖼️ 生成擺法圖片（長按存相簿／懸浮看）</button>
-      <div class="img-box" id="img-box">
-        <img id="res-img" alt="擺法圖片">
-        <div class="img-tip" id="ui-img-tip">👆 長按上方圖片儲存至手機相簿，即可用相簿小窗蓋在遊戲上對照！</div>
-      </div>
+    <div class="legend" id="legend"></div>
+    <button class="img-btn" id="ui-gen-img" style="display:none" onclick="makeImage()">🖼️ 生成擺法圖片（長按存圖懸浮對照）</button>
+    <div class="img-box" id="img-box">
+      <div class="img-tip" id="ui-img-tip">👇 長按下方圖片儲存，可用手機相簿浮動小窗對照！</div>
+      <img id="res-img" alt="擺法圖片">
     </div>
   </div>
-</div>
-
-<!-- 底部固定快捷列 -->
-<div class="dock">
-  <button class="d-edit" id="ui-dock-edit" onclick="switchPage('select')">📝 選方塊清單</button>
-  <button class="d-run" id="ui-dock-run" onclick="runSolve(true)">⚡ 計算擺法</button>
-  <button class="d-res" id="ui-dock-res" onclick="switchPage('result')">📐 看擺法圖</button>
 </div>
 
 <script>
@@ -161,13 +141,12 @@ const I18N = {
   zh: {
     pageTitle: '黃金梅利號｜6×6 補給自動排列',
     badge: '⚓ 聯盟專屬工具｜黃金梅利號',
-    tabSelect: '1. 選方塊清單',
-    tabResult: '2. 看 6×6 擺法圖',
+    tabPick: '1. 選方塊清單',
+    tabRes: '2. 看 6×6 擺法圖',
     step1: '點選新增補給（不旋轉）',
-    cnt: (n, full) => `已選 ${n} / ${MAX_ITEMS} 件${full ? '（已滿）' : ''}`,
-    step2: '待選補給清單（優先湊滿 36 格）',
-    emptyHint: '尚未加入方塊，請點擊上方形狀新增',
-    solve: '⚡ 自動計算最佳塞滿擺法',
+    cnt: (n, full) => `${n} / ${MAX_ITEMS} 件${full ? ' (滿)' : ''}`,
+    step2: '待選清單（優先湊滿 36 格 / 9 件）',
+    solve: '⚡ 計算最佳擺法',
     clear: '清空',
     selectStat: '選擇詞條 (選填)',
     mustOn: '★ 已設必放',
@@ -175,57 +154,48 @@ const I18N = {
     del: '移除',
     prev: '◀ 上一組',
     next: '下一組 ▶',
-    idx: (c, t) => `第 ${c} / ${t} 組解法`,
-    legTitle: '🎨 顏色編號對照表（對應上方棋盤數字）',
-    genImg: '🖼️ 生成擺法圖片（長按存相簿／懸浮看）',
-    imgTip: '👆 長按上方圖片儲存至手機相簿，即可用相簿小窗蓋在遊戲上對照！',
-    dockEdit: '📝 選方塊清單',
-    dockRun: '⚡ 計算擺法',
-    dockRes: '📐 看擺法圖',
-    noStatText: '未選詞條',
+    idx: (c, t) => `第 ${c} / ${t} 組`,
+    genImg: '🖼️ 生成擺法圖片（長按存圖懸浮對照）',
+    imgTip: '👇 長按下方圖片儲存，可用手機相簿浮動小窗對照！',
+    noStat: '未指定詞條',
     status: {
-      init: '請先在「1. 選方塊清單」點選補給再按計算',
-      cleared: '已清空清單',
-      tooManyMust: '⚠️ 勾選「必放」的數量不可超過 9 件！',
-      noSol: '❌ 勾選的「必放」方塊無法同時塞入 6×6，請減少必放數量',
-      full: '🎉 完美 36 / 36 格全滿！（成功塞入 9 件）',
-      partial: (n) => `⚠️ 現有形狀無法湊滿 36 格，已顯示最大 ${n} 件（${n * 4} / 36 格）`
+      init: '請先在「1. 選方塊清單」選擇補給',
+      cleared: '已清空所有清單',
+      tooManyMust: '⚠️ 勾選「必放」不可超過 9 件！',
+      noSol: '❌ 勾選的「必放」方塊無法同時塞入 6×6',
+      full: '🎉 完美 36 / 36 格全滿！（共 9 件）',
+      partial: (n) => `⚠️ 無法湊滿 36 格，已顯示最大 ${n} 件（${n * 4} 格）`
     },
     stats: ["","生命","攻擊","技能強度","攻擊速度","護甲穿透","抗性穿透","競技增傷","競技減傷","固傷增加","固傷減少","高傷防禦","低傷增強","攻擊破除","技強破除","護甲增強","抗性增強","威懾","壓制"],
     shapes: ["橫I","直I","田O","T下","T右","T上","T左","橫S","直S","橫Z","直Z","J1","J2","J3","J4","L1","L2","L3","L4"]
   },
   ja: {
     pageTitle: 'ゴーイング・メリー号｜6×6 補給自動配置',
-    badge: '⚓ 連盟専用ツール｜ゴーイング・メリー号',
-    tabSelect: '1. パーツ選択',
-    tabResult: '2. 6×6 配置図を見る',
+    badge: '⚓ 連盟専用｜ゴーイング・メリー号',
+    tabPick: '1. パーツ選択',
+    tabRes: '2. 6×6 配置図',
     step1: '補給パーツを追加（回転なし）',
-    cnt: (n, full) => `選択中 ${n} / ${MAX_ITEMS} 個${full ? '（上限）' : ''}`,
-    step2: '候補リスト（36マス全埋め優先）',
-    emptyHint: '上のパーツをタップして追加してください',
-    solve: '⚡ 最適配置を自動計算',
+    cnt: (n, full) => `${n} / ${MAX_ITEMS} 個${full ? ' (上限)' : ''}`,
+    step2: '候補リスト（36マス / 9個 優先）',
+    solve: '⚡ 最適配置を計算',
     clear: 'クリア',
     selectStat: 'ステータス選択 (任意)',
-    mustOn: '★ 必須配置中',
+    mustOn: '★ 必須配置',
     mustOff: '☆ 必須にする',
     del: '削除',
     prev: '◀ 前へ',
     next: '次へ ▶',
-    idx: (c, t) => `パターン ${c} / ${t}`,
-    legTitle: '🎨 色と番号の対応表（盤面の数字と一致）',
-    genImg: '🖼️ 配置画像を生成（長押し保存・小窓表示用）',
-    imgTip: '👆 上の画像を長押しして保存すると、スマホの小窓機能でゲーム画面の上に重ねて見られます！',
-    dockEdit: '📝 パーツ選択',
-    dockRun: '⚡ 計算する',
-    dockRes: '📐 配置図を見る',
-    noStatText: 'ステータス未選択',
+    idx: (c, t) => `${c} / ${t} 組目`,
+    genImg: '🖼️ 画像を生成（長押し保存で分割画面対応）',
+    imgTip: '👇 下の画像を長押し保存してフローティング表示で参照！',
+    noStat: 'ステータス未指定',
     status: {
-      init: '先に「1. パーツ選択」で追加してから計算してください',
+      init: '「1. パーツ選択」で補給を追加してください',
       cleared: 'リストをクリアしました',
       tooManyMust: '⚠️「必須配置」は最大9個までです！',
-      noSol: '❌ 必須パーツが6×6に収まりません。必須数を減らしてください',
-      full: '🎉 完璧！36 / 36 マス全埋め達成（9個配置）',
-      partial: (n) => `⚠️ 36マス全埋め不可のため、最大 ${n} 個（${n * 4} / 36 マス）を表示中`
+      noSol: '❌ 必須パーツが6×6に収まりません',
+      full: '🎉 完璧！36 / 36 マス全埋め達成（9個）',
+      partial: (n) => `⚠️ 全埋め不可のため最大 ${n} 個（${n * 4} マス）を表示中`
     },
     stats: ["","HP","攻撃力","スキル強度","攻撃速度","物理貫通","魔法貫通","競技与ダメ増","競技被ダメ減","固定ダメ増加","固定ダメ減少","高ダメ防御","低ダメ強化","攻撃破除","技強破除","物理防御強化","魔法防御強化","威圧","抑制"],
     shapes: ["横I","縦I","田O","T下","T右","T上","T左","横S","縦S","横Z","縦Z","J1","J2","J3","J4","L1","L2","L3","L4"]
@@ -241,12 +211,11 @@ const COORDS = [
 ];
 let items = [], sols = [], curSol = 0;
 
-function switchPage(page) {
-  const isSelect = page === 'select';
-  document.getElementById('page-select').style.display = isSelect ? 'block' : 'none';
-  document.getElementById('page-result').style.display = isSelect ? 'none' : 'block';
-  document.getElementById('tab-select').classList.toggle('on', isSelect);
-  document.getElementById('tab-result').classList.toggle('on', !isSelect);
+function switchTab(tab) {
+  document.getElementById('tab-pick').classList.toggle('on', tab === 'pick');
+  document.getElementById('tab-res').classList.toggle('on', tab === 'res');
+  document.getElementById('view-pick').style.display = tab === 'pick' ? 'block' : 'none';
+  document.getElementById('view-res').style.display = tab === 'res' ? 'block' : 'none';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -258,21 +227,16 @@ function setLang(lang) {
   const t = I18N[lang];
   document.title = t.pageTitle;
   document.getElementById('ui-badge').innerText = t.badge;
-  document.getElementById('tab-select').innerText = t.tabSelect;
-  document.getElementById('tab-result').innerText = t.tabResult;
+  document.getElementById('tab-pick').innerText = t.tabPick;
+  document.getElementById('tab-res').innerText = t.tabRes;
   document.getElementById('ui-step1').innerText = t.step1;
   document.getElementById('ui-step2').innerText = t.step2;
-  document.getElementById('empty-hint').innerText = t.emptyHint;
   document.getElementById('ui-solve').innerText = t.solve;
   document.getElementById('ui-clear').innerText = t.clear;
   document.getElementById('ui-prev').innerText = t.prev;
   document.getElementById('ui-next').innerText = t.next;
-  document.getElementById('ui-leg-title').innerText = t.legTitle;
   document.getElementById('ui-gen-img').innerText = t.genImg;
   document.getElementById('ui-img-tip').innerText = t.imgTip;
-  document.getElementById('ui-dock-edit').innerText = t.dockEdit;
-  document.getElementById('ui-dock-run').innerText = t.dockRun;
-  document.getElementById('ui-dock-res').innerText = t.dockRes;
   initShapes();
   renderList();
   renderStatus();
@@ -287,8 +251,8 @@ function renderStatus() {
   document.getElementById('stat').innerText = statusState.type === 'partial' ? s.partial(statusState.count) : s[statusState.type];
 }
 
-function miniHTML(coords, cls) {
-  let set = new Set(coords.map(p => p[0] + ',' + p[1])), h = `<div class="${cls}">`;
+function miniHTML(coords) {
+  let set = new Set(coords.map(p => p[0] + ',' + p[1])), h = '<div class="mini">';
   for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) h += `<div class="mc ${set.has(r + ',' + c) ? 'on' : ''}"></div>`;
   return h + '</div>';
 }
@@ -296,7 +260,7 @@ function miniHTML(coords, cls) {
 function initShapes() {
   const names = I18N[curLang].shapes;
   document.getElementById('shapes').innerHTML = COORDS.map((c, i) =>
-    `<button class="sbtn" id="sb${i}" onclick="addItem(${i})">${miniHTML(c, 'mini')}<span>${names[i]}</span></button>`
+    `<button class="sbtn" id="sb${i}" onclick="addItem(${i})">${miniHTML(c)}<span>${names[i]}</span></button>`
   ).join('');
   const full = items.length >= MAX_ITEMS;
   COORDS.forEach((_, i) => document.getElementById('sb' + i).classList.toggle('disabled', full));
@@ -319,21 +283,21 @@ function clearAll() {
   statusState = { type: 'cleared', count: 0 };
   renderStatus();
   document.getElementById('nav').style.display = 'none';
-  document.getElementById('legend-wrap').style.display = 'none';
+  document.getElementById('ui-gen-img').style.display = 'none';
   document.getElementById('img-box').style.display = 'none';
+  document.getElementById('legend').innerHTML = '';
 }
 
 function renderList() {
   const t = I18N[curLang];
   const full = items.length >= MAX_ITEMS;
   document.getElementById('cnt').innerText = t.cnt(items.length, full);
-  document.getElementById('empty-hint').style.display = items.length ? 'none' : 'block';
   COORDS.forEach((_, i) => document.getElementById('sb' + i).classList.toggle('disabled', full));
   document.getElementById('cards').innerHTML = items.map((it, i) => `
     <div class="card ${it.must ? 'must' : ''}">
       <div class="card-left">
         <span class="card-num">#${i + 1}</span>
-        ${miniHTML(COORDS[it.sIdx], 'card-mini')}
+        ${miniHTML(COORDS[it.sIdx])}
       </div>
       <div style="flex:1;min-width:0">
         <select onchange="setStat(${i},this.value)">${t.stats.map((st, sIdx) => `<option value="${sIdx}" ${it.statIdx === sIdx ? 'selected' : ''}>${sIdx === 0 ? t.selectStat : st}</option>`).join('')}</select>
@@ -345,17 +309,14 @@ function renderList() {
     </div>`).join('');
 }
 
-function runSolve(goResult) {
-  if (!items.length) {
-    if (goResult) switchPage('result');
-    return;
-  }
+function runSolve() {
+  if (!items.length) return;
   const mustList = items.map((it, i) => ({ ...it, num: i + 1 })).filter(x => x.must);
   const optList = items.map((it, i) => ({ ...it, num: i + 1 })).filter(x => !x.must);
   if (mustList.length > 9) {
     statusState = { type: 'tooManyMust', count: 0 };
     renderStatus();
-    if (goResult) switchPage('result');
+    switchTab('res');
     return;
   }
 
@@ -441,12 +402,13 @@ function runSolve(goResult) {
     statusState = { type: 'noSol', count: 0 };
     renderStatus();
     document.getElementById('nav').style.display = 'none';
-    document.getElementById('legend-wrap').style.display = 'none';
+    document.getElementById('ui-gen-img').style.display = 'none';
+    document.getElementById('legend').innerHTML = '';
     drawBoard(null);
   } else {
     updateSolView();
   }
-  if (goResult) switchPage('result');
+  switchTab('res');
 }
 
 function step(d) {
@@ -475,7 +437,7 @@ function updateSolView() {
   statusState = pieces.length === 9 ? { type: 'full', count: 9 } : { type: 'partial', count: pieces.length };
   renderStatus();
   document.getElementById('nav').style.display = sols.length > 1 ? 'flex' : 'none';
-  document.getElementById('legend-wrap').style.display = 'block';
+  document.getElementById('ui-gen-img').style.display = 'block';
   document.getElementById('idx').innerText = I18N[curLang].idx(curSol + 1, sols.length);
   drawBoard(g);
 }
@@ -497,23 +459,25 @@ function drawBoard(g) {
         const bg = colorMap.get(cell.id);
         const same = (rr, cc) => (rr >= 0 && rr < 6 && cc >= 0 && cc < 6 && g[rr][cc] && g[rr][cc].id === cell.id);
         const br = `${same(r-1,c)||same(r,c-1)?'0':'8px'} ${same(r-1,c)||same(r,c+1)?'0':'8px'} ${same(r+1,c)||same(r,c+1)?'0':'8px'} ${same(r+1,c)||same(r,c-1)?'0':'8px'}`;
-        html += `<div class="cell" style="background:${bg};border-radius:${br}">#${cell.num}</div>`;
+        html += `<div class="cell" style="background:${bg};border-radius:${br}"><span class="c-num">#${cell.num}</span></div>`;
       }
     }
   }
   document.getElementById('board').innerHTML = html;
 
-  if (pieces.length) {
-    document.getElementById('legend').innerHTML = pieces.map(p => {
-      const bg = colorMap.get(p.id);
-      const statTxt = p.statIdx > 0 ? t.stats[p.statIdx] : t.noStatText;
-      const shapeTxt = t.shapes[p.sIdx];
-      return `<div class="leg-item">
+  document.getElementById('legend').innerHTML = pieces.map(p => {
+    const bg = colorMap.get(p.id);
+    const stName = p.statIdx > 0 ? t.stats[p.statIdx] : t.noStat;
+    const shName = t.shapes[p.sIdx];
+    return `
+      <div class="leg-item">
         <div class="leg-dot" style="background:${bg}">#${p.num}</div>
-        <div class="leg-info"><div>${statTxt}</div><div class="leg-sub">${shapeTxt}</div></div>
+        <div>
+          <div class="leg-txt">${stName}</div>
+          <div class="leg-sub">${shName}</div>
+        </div>
       </div>`;
-    }).join('');
-  }
+  }).join('');
 }
 
 function makeImage() {
@@ -525,8 +489,9 @@ function makeImage() {
   pieces.forEach((p, idx) => colorMap.set(p.id, COLORS[idx % COLORS.length]));
 
   const canvas = document.createElement('canvas');
-  const W = 720, rowsLeg = Math.ceil(pieces.length / 2);
-  const H = 680 + rowsLeg * 56;
+  const W = 640, cellSz = 90, gap = 6, pad = 34;
+  const legRows = Math.ceil(pieces.length / 2);
+  const H = pad + 50 + (cellSz * 6 + gap * 5) + 24 + legRows * 52 + 20;
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -537,47 +502,55 @@ function makeImage() {
   ctx.fillStyle = '#fbbf24';
   ctx.font = 'bold 26px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(t.badge, W / 2, 46);
+  ctx.fillText(t.badge, W / 2, 42);
 
-  const pad = 60, size = 600, cellS = size / 6;
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(pad - 8, 70 - 8, size + 16, size + 16);
-
+  const bx = (W - (cellSz * 6 + gap * 5)) / 2;
+  const by = 68;
   for (let r = 0; r < 6; r++) {
     for (let c = 0; c < 6; c++) {
-      const x = pad + c * cellS, y = 70 + r * cellS;
       const cell = g[r][c];
-      ctx.fillStyle = cell ? colorMap.get(cell.id) : '#0f172a';
-      ctx.fillRect(x + 2, y + 2, cellS - 4, cellS - 4);
+      const x = bx + c * (cellSz + gap);
+      const y = by + r * (cellSz + gap);
+      ctx.fillStyle = cell ? colorMap.get(cell.id) : '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(x, y, cellSz, cellSz, 12);
+      ctx.fill();
       if (cell) {
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 34px sans-serif';
+        ctx.font = '900 34px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('#' + cell.num, x + cellS / 2, y + cellS / 2);
+        ctx.fillText('#' + cell.num, x + cellSz / 2, y + cellSz / 2 + 2);
       }
     }
   }
 
-  let startY = 700;
+  const lyStart = by + cellSz * 6 + gap * 5 + 24;
   pieces.forEach((p, idx) => {
-    const col = idx % 2, row = Math.floor(idx / 2);
-    const lx = 60 + col * 310, ly = startY + row * 54;
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const lx = bx + col * 290;
+    const ly = lyStart + row * 52;
     ctx.fillStyle = colorMap.get(p.id);
-    ctx.fillRect(lx, ly, 40, 40);
+    ctx.beginPath();
+    ctx.roundRect(lx, ly, 40, 40, 8);
+    ctx.fill();
+
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 20px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('#' + p.num, lx + 20, ly + 20);
+    ctx.fillText('#' + p.num, lx + 20, ly + 21);
 
     ctx.textAlign = 'left';
-    ctx.font = 'bold 22px sans-serif';
-    const statTxt = p.statIdx > 0 ? t.stats[p.statIdx] : t.noStatText;
-    ctx.fillText(`${statTxt} (${t.shapes[p.sIdx]})`, lx + 52, ly + 20);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px sans-serif';
+    const label = (p.statIdx > 0 ? t.stats[p.statIdx] : t.noStat) + ` (${t.shapes[p.sIdx]})`;
+    ctx.fillText(label, lx + 50, ly + 21);
   });
 
-  document.getElementById('res-img').src = canvas.toDataURL('image/png');
+  const imgEl = document.getElementById('res-img');
+  imgEl.src = canvas.toDataURL('image/png');
   document.getElementById('img-box').style.display = 'block';
   document.getElementById('img-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
