@@ -1103,26 +1103,73 @@
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
-    function checkDailyPopup() {
+
+    function showCheckinPopup() {
       try {
-        if (localStorage.getItem('merry_checkin_hide_date') !== getTodayStr()) {
-          document.getElementById('checkinModal').style.display = 'flex';
+        if (localStorage.getItem('merry_checkin_hide_date') === getTodayStr()) return;
+      } catch (e) {}
+
+      const old = document.getElementById('checkinModal');
+      if (old) old.remove();
+
+      const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
+      const overlay = document.createElement('div');
+      overlay.id = 'checkinModal';
+      overlay.style.cssText = 'display:flex;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:9999;align-items:center;justify-content:center;padding:16px;';
+
+      const box = document.createElement('div');
+      box.style.cssText = 'background:#1e293b;border:2px solid #f59e0b;border-radius:14px;padding:22px 18px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.7);';
+
+      const title = document.createElement('div');
+      title.style.cssText = 'font-size:1.25rem;font-weight:800;color:#fbbf24;margin-bottom:10px;';
+      title.textContent = isJa ? '📅 毎日チェックインのお知らせ' : '📅 每日官網打卡提醒';
+
+      const desc = document.createElement('div');
+      desc.style.cssText = 'font-size:0.98rem;color:#e2e8f0;margin-bottom:16px;line-height:1.55;';
+      desc.textContent = isJa ? '本日の公式サイトチェックインはお済みですか？下のボタンから報酬を受け取りましょう！' : '今天還沒領取官網每日打卡獎勵嗎？點擊下方按鈕前往中心完成打卡！';
+
+      const goBtn = document.createElement('button');
+      goBtn.type = 'button';
+      goBtn.style.cssText = 'width:100%;background:#f59e0b;color:#0f172a;font-weight:800;font-size:1.05rem;padding:11px;border-radius:9px;margin-bottom:14px;cursor:pointer;border:none;';
+      goBtn.textContent = isJa ? '毎日チェックインへ ↗' : '前往官網每日打卡 ↗';
+
+      const lbl = document.createElement('label');
+      lbl.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.92rem;color:#fde68a;cursor:pointer;margin-bottom:14px;user-select:none;';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.style.cssText = 'width:17px;height:17px;accent-color:#f59e0b;cursor:pointer;';
+      lbl.appendChild(chk);
+      lbl.appendChild(document.createTextNode(isJa ? '本日はチェックイン済み（今日は再表示しない）' : '今日已打卡，今日不再提醒'));
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.style.cssText = 'width:100%;background:#334155;color:#f8fafc;padding:9px;border-radius:8px;font-size:0.92rem;cursor:pointer;border:none;';
+      closeBtn.textContent = isJa ? '閉じる' : '關閉視窗';
+
+      const closeFn = () => {
+        if (chk.checked) {
+          try { localStorage.setItem('merry_checkin_hide_date', getTodayStr()); } catch (e) {}
         }
-      } catch (e) {
-        document.getElementById('checkinModal').style.display = 'flex';
-      }
+        overlay.remove();
+      };
+
+      goBtn.onclick = () => {
+        window.open('https://gamermall.net' + '/global/flot/recharge', '_blank');
+        closeFn();
+      };
+      closeBtn.onclick = closeFn;
+
+      box.appendChild(title);
+      box.appendChild(desc);
+      box.appendChild(goBtn);
+      box.appendChild(lbl);
+      box.appendChild(closeBtn);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
     }
-    function closeCheckinModal() {
-      if (document.getElementById('chkNoRemindToday').checked) {
-        try { localStorage.setItem('merry_checkin_hide_date', getTodayStr()); } catch (e) {}
-      }
-      document.getElementById('checkinModal').style.display = 'none';
-    }
-    function goCheckinAndClose() {
-      window.open('https://gamermall.net' + '/global/flot/recharge', '_blank');
-      closeCheckinModal();
-    }
-    checkDailyPopup();
+
+    showCheckinPopup();
+
 
     init();
   </script>
