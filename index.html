@@ -438,6 +438,32 @@
     </div>
   </section>
 
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function checkDailyPopup() {
+      try {
+        if (localStorage.getItem('merry_checkin_hide_date') !== getTodayStr()) {
+          document.getElementById('checkinModal').style.display = 'flex';
+        }
+      } catch (e) {
+        document.getElementById('checkinModal').style.display = 'flex';
+      }
+    }
+    function closeCheckinModal() {
+      if (document.getElementById('chkNoRemindToday').checked) {
+        try { localStorage.setItem('merry_checkin_hide_date', getTodayStr()); } catch (e) {}
+      }
+      document.getElementById('checkinModal').style.display = 'none';
+    }
+    function goCheckinAndClose() {
+      window.open('https://gamermall.net' + '/global/flot/recharge', '_blank');
+      closeCheckinModal();
+    }
+    checkDailyPopup();
+
+
   <!-- 匯出圖片彈窗 -->
   <div id="exportModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
