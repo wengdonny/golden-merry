@@ -57,6 +57,16 @@
   </style>
 </head>
 <body>
+  <!-- 全頁極淡斜向背景浮水印（不擋點擊、不影響閱讀） -->
+  <div style="position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around; opacity: 0.045; transform: rotate(-24deg) scale(1.3); user-select: none;">
+    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
+    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
+    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
+    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
+    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
+    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
+  </div>
+
   <!-- 頂部常駐導覽列（左上 ☰ 選單 ＋ 右上常駐語言切換） -->
   <div style="position: sticky; top: 0; z-index: 900; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--card-border); padding: 8px 4px; margin: -14px -4px 12px -4px; display: flex; justify-content: space-between; align-items: center;">
     <div style="display: flex; align-items: center; gap: 10px;">
@@ -905,10 +915,25 @@
         ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('黃金梅利號｜6×6 補給擺法 (' + document.getElementById('solCounter').textContent + ')', size / 2, 24);
+
+        ctx.save();
+        ctx.translate(size / 2, 36 + size / 2);
+        ctx.rotate(-24 * Math.PI / 180);
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.22)';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Donny', 0, -45);
+        ctx.fillText('Donny', 0, 12);
+        ctx.fillText('Donny', 0, 69);
+        ctx.restore();
+
         for (let r = 0; r < 6; r++) {
           for (let c = 0; c < 6; c++) {
             const x = pad + c * cellSize, y = 36 + pad / 2 + r * cellSize, itemIdx = sol ? sol[r][c] : -1;
-            ctx.fillStyle = itemIdx !== -1 ? getItemColor(itemIdx) : '#1e293b'; ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
+            ctx.globalAlpha = itemIdx !== -1 ? 0.84 : 0.72;
+            ctx.fillStyle = itemIdx !== -1 ? getItemColor(itemIdx) : '#1e293b';
+            ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
+            ctx.globalAlpha = 1.0;
             if (itemIdx !== -1) { const it = selectedItems[itemIdx]; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText((it && it.must ? '★' : '#') + (itemIdx + 1), x + cellSize / 2, y + cellSize / 2 + 5); }
           }
         }
@@ -927,6 +952,7 @@
         document.getElementById('exportedImg').src = canvas.toDataURL('image/png');
         document.getElementById('exportModal').style.display = 'flex';
       }
+
       function closeModal() { document.getElementById('exportModal').style.display = 'none'; }
       const HERO_BUILDS = [
         { name: "蘭博", nameJa: "ランボー", cat: "輸出", role: "物理主C", roleJa: "物理メインC", medal: "攻擊% ＞ 暴擊% ＞ 攻速 ＞ 傷害增加（配 15%~20% 生命回收）", medalJa: "攻撃% ＞ 会心% ＞ 攻撃速度 ＞ 与ダメ増（HP吸収15%〜20%）", chip: "主核芯：漁獲（全隊限1個）｜副晶片：強攻、暴擊、抗性", chipJa: "メイン：漁獲（隊内1名限定）｜サブ：強攻・会心・耐性", equip: "優先紅裝；強化：武器 ＞ 衣服 ＞ 鞋子 ＞ 頭盔；洗煉物穿／攻速／暴擊。", equipJa: "赤装備最優先。強化順：武器＞鎧＞靴＞兜。物理貫通・攻撃速度・会心。" },
