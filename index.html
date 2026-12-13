@@ -99,11 +99,31 @@
           <span class="lang-zh">📅 前往官網每日打卡 ↗</span>
           <span class="lang-ja" style="display:none;">📅 毎日チェックインへ ↗</span>
         </button>
+  <div id="checkinTimeTip" style="font-size: 0.78rem; margin-top: 6px; text-align: center; color: #7dd3fc; font-weight: bold; line-height: 1.4;"></div>
+  <script>
+  (function() {
+    function checkTwMid() {
+      var now = new Date();
+      var twNow = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 8 * 3600000);
+      var el = document.getElementById('checkinTimeTip');
+      if (!el) return;
+      if (twNow.getHours() === 23) {
+        el.style.color = '#fca5a5';
+        el.innerHTML = '<span class="lang-zh">⏳ 官網打卡等台灣 00:00 重置！</span><span class="lang-ja" style="display:none;">⏳ 公式ログインは台灣 00:00 リセット！</span>';
+      } else {
+        el.style.color = '#7dd3fc';
+        el.innerHTML = '<span class="lang-zh">🎯 官網打卡：台灣 00:00 重置</span><span class="lang-ja" style="display:none;">🎯 公式ログイン：台灣 00:00 リセット</span>';
+      }
+    }
+    checkTwMid();
+    setInterval(checkTwMid, 30000);
+  })();
+  </script>
+
       </div>
     </div>
   </div>
   <!-- 每日活動自動提醒條 -->
-  <div id="dailyEventBar" style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 9px; padding: 8px 12px; font-size: 0.88rem; color: #e0f2fe; display: flex; align-items: center; gap: 6px;"></div>
 
 <!-- ==================== S4 每日活動日曆・倒數提醒・英雄委任整合看板 ==================== -->
 <div id="s4MasterHub" style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; padding: 14px; margin-top: 10px; margin-bottom: 16px; color: #f1f5f9;">
@@ -114,8 +134,9 @@
     <!-- 左：每日結算(台灣23:00) / 週日跨服結算(台灣22:59) -->
     <div id="resetBox" style="background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
       <div style="font-size: 0.85rem; font-weight: bold; color: #fcd34d; line-height: 1.4;">
-        <span id="resetTitleZh" class="lang-zh">⏰ 每日更新結算倒數<br><span style="font-size: 0.76rem; color: #fde68a; font-weight: normal;">台灣晚上 23:00 準時換日（週日 22:59 跨服結算）</span></span>
-        <span id="resetTitleJa" class="lang-ja" style="display:none;">⏰ 本日のデイリー更新まで<br><span style="font-size: 0.76rem; color: #fde68a; font-weight: normal;">日本 00:00 切替（日曜 23:59 クロス戦締切）</span></span>
+<span id="resetTitleZh" class="lang-zh">⏰ 遊戲換日倒數（台灣 23:00 換日）<br><span style="font-size: 0.76rem; color: #fde68a; font-weight: normal;">🎯 官網打卡為台灣 00:00 重置｜週日 22:59 跨服結算</span></span>
+<span id="resetTitleJa" class="lang-ja" style="display:none;">⏰ ゲーム日付変更まで（日本 00:00 切替）<br><span style="font-size: 0.76rem; color: #fde68a; font-weight: normal;">🎯 公式ログインは台灣 00:00 リセット｜日曜 23:59 クロス戦</span></span>
+
       </div>
       <div id="resetClock" style="font-family: monospace; font-size: 1.05rem; font-weight: bold; color: #fff; background: rgba(0,0,0,0.45); padding: 3px 9px; border-radius: 6px; white-space: nowrap;">--:--:--</div>
     </div>
@@ -202,50 +223,6 @@
       <div id="calStatus0" style="color: #64748b;">—</div>
     </div>
   </div>
-
-  <!-- 3. S4 英雄委任完整置頂順序對照表 (預設展開，點標題可收合) -->
-  <!-- 3. S4 英雄委任完整置頂順序對照表 (加大欄位間距不擁擠版) -->
-  <details open style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; color: #cbd5e1;">
-    <summary style="cursor: pointer; color: #38bdf8; font-weight: bold; user-select: none; margin-bottom: 8px;">
-      <span class="lang-zh">⚓ S4 英雄委任完整置頂順序對照表（點擊可收合／展開）</span>
-      <span class="lang-ja" style="display:none;">⚓ S4 英雄委任優先順位一覧表（クリックで開閉）</span>
-    </summary>
-
-    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; background: rgba(56, 189, 248, 0.2); color: #e0f2fe; font-weight: bold; padding: 7px 10px; border-radius: 6px 6px 0 0;">
-      <div><span class="lang-zh">使用時機</span><span class="lang-ja" style="display:none;">タイミング</span></div>
-      <div><span class="lang-zh">第一位(置頂)</span><span class="lang-ja" style="display:none;">1位(最上部)</span></div>
-      <div><span class="lang-zh">完整置頂順序</span><span class="lang-ja" style="display:none;">優先順位</span></div>
-      <div><span class="lang-zh">操作提醒</span><span class="lang-ja" style="display:none;">操作メモ</span></div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); align-items: center; line-height: 1.5;">
-      <div style="font-weight: bold;"><span class="lang-zh">平時日常掛機</span><span class="lang-ja" style="display:none;">通常放置</span></div>
-      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">訓練營</span><span class="lang-ja" style="display:none;">訓練所</span></div>
-      <div><span class="lang-zh">訓練營 ＞ 生產 ＞ 種田 ＞ 貿易 ＞ 建造 ＞ 鍛造 ＞ 海獸</span><span class="lang-ja" style="display:none;">訓練所 ＞ 生産 ＞ 農作 ＞ 貿易 ＞ 建造 ＞ 鍛造 ＞ 海獣</span></div>
-      <div><span class="lang-zh">2星海森堡留廚房/農田位</span><span class="lang-ja" style="display:none;">★2ハイゼンベルクを農園枠に維持</span></div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); align-items: center; line-height: 1.5;">
-      <div style="font-weight: bold;"><span class="lang-zh">週五裝備鍛造</span><span class="lang-ja" style="display:none;">金曜装備鍛造</span></div>
-      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">鍛造</span><span class="lang-ja" style="display:none;">鍛造</span></div>
-      <div><span class="lang-zh">鍛造 ＞ 訓練營 ＞ 生產加速 ＞ 其餘項目</span><span class="lang-ja" style="display:none;">鍛造 ＞ 訓練所 ＞ 生産加速 ＞ その他</span></div>
-      <div><span class="lang-zh">衝榜結束務必切回訓練營</span><span class="lang-ja" style="display:none;">終了後は必ず訓練所1位に戻す</span></div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); align-items: center; line-height: 1.5;">
-      <div style="font-weight: bold;"><span class="lang-zh">週二海獸培養</span><span class="lang-ja" style="display:none;">火曜海獣育成</span></div>
-      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">海獸培育</span><span class="lang-ja" style="display:none;">海獣育成</span></div>
-      <div><span class="lang-zh">海獸培育 ＞ 訓練營 ＞ 生產加速 ＞ 其餘項目</span><span class="lang-ja" style="display:none;">海獣育成 ＞ 訓練所 ＞ 生産加速 ＞ その他</span></div>
-      <div><span class="lang-zh">消耗加速或收成前短暫切換</span><span class="lang-ja" style="display:none;">加速消費や受取の直前のみ切替</span></div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; align-items: center; line-height: 1.5;">
-      <div style="font-weight: bold;"><span class="lang-zh">週四基地訂單</span><span class="lang-ja" style="display:none;">木曜基地注文</span></div>
-      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">貿易 / 生產</span><span class="lang-ja" style="display:none;">貿易 / 生産</span></div>
-      <div><span class="lang-zh">貿易 / 生產 ＞ 訓練營 ＞ 種田 ＞ 其餘項目</span><span class="lang-ja" style="display:none;">貿易 / 生産 ＞ 訓練所 ＞ 農作 ＞ その他</span></div>
-      <div><span class="lang-zh">大量交付訂單衝榜時短暫切換</span><span class="lang-ja" style="display:none;">大量納品ランキング時のみ切替</span></div>
-    </div>
-  </details>
 
 </div>
 
@@ -1554,7 +1531,7 @@
         const title = document.createElement('div'); title.style.cssText = 'font-size:1.25rem;font-weight:800;color:#fbbf24;margin-bottom:10px;';
         title.textContent = isJa ? '📅 毎日チェックインのお知らせ' : '📅 每日官網打卡提醒';
         const desc = document.createElement('div'); desc.style.cssText = 'font-size:0.98rem;color:#e2e8f0;margin-bottom:16px;line-height:1.55;';
-        desc.textContent = isJa ? '本日の公式サイトチェックインはお済みですか？下のボタンから報酬を受け取りましょう！' : '今天還沒領取官網每日打卡獎勵嗎？點擊下方按鈕前往中心完成打卡！';
+        desc.textContent = isJa ? '本日の公式サイトチェックインはお済みですか？下のボタンから報酬を受け取りましょう！' : '今天還沒領取官網每日打卡獎勵嗎？（官網打卡為台灣 00:00 重置，點擊下方按鈕前往打卡！）';
         const goBtn = document.createElement('button'); goBtn.type = 'button';
         goBtn.style.cssText = 'width:100%;background:#f59e0b;color:#0f172a;font-weight:800;font-size:1.05rem;padding:11px;border-radius:9px;margin-bottom:14px;cursor:pointer;border:none;';
         goBtn.textContent = isJa ? '毎日チェックインへ ↗' : '前往官網每日打卡 ↗';
