@@ -105,6 +105,227 @@
   <!-- 每日活動自動提醒條 -->
   <div id="dailyEventBar" style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 9px; padding: 8px 12px; font-size: 0.88rem; color: #e0f2fe; display: flex; align-items: center; gap: 6px;"></div>
 
+<!-- ==================== S4 每日活動日曆・倒數提醒・英雄委任整合看板 ==================== -->
+<div id="s4MasterHub" style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; padding: 14px; margin-top: 10px; margin-bottom: 16px; color: #f1f5f9;">
+
+  <!-- 1. 頂部雙重即時倒數警告區 -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; margin-bottom: 12px;">
+    
+    <!-- 左：每日結算(台灣23:00) / 週日跨服結算(台灣22:59) -->
+    <div id="resetBox" style="background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+      <div style="font-size: 0.85rem; font-weight: bold; color: #fcd34d; line-height: 1.4;">
+        <span id="resetTitleZh" class="lang-zh">⏰ 每日更新結算倒數<br><span style="font-size: 0.76rem; color: #fde68a; font-weight: normal;">台灣晚上 23:00 準時換日（週日 22:59 跨服結算）</span></span>
+        <span id="resetTitleJa" class="lang-ja" style="display:none;">⏰ 本日のデイリー更新まで<br><span style="font-size: 0.76rem; color: #fde68a; font-weight: normal;">日本 00:00 切替（日曜 23:59 クロス戦締切）</span></span>
+      </div>
+      <div id="resetClock" style="font-family: monospace; font-size: 1.05rem; font-weight: bold; color: #fff; background: rgba(0,0,0,0.45); padding: 3px 9px; border-radius: 6px; white-space: nowrap;">--:--:--</div>
+    </div>
+
+    <!-- 右：礦區每3天(72小時)重置倒數 -->
+    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+      <div style="font-size: 0.85rem; font-weight: bold; color: #7dd3fc; line-height: 1.4;">
+        <span class="lang-zh">⛏️ 礦區重置倒數<br><span style="font-size: 0.76rem; color: #cbd5e1; font-weight: normal;">每 3 天（72 小時）重置一次</span></span>
+        <span class="lang-ja" style="display:none;">⛏️ 鉱山リセットまで<br><span style="font-size: 0.76rem; color: #cbd5e1; font-weight: normal;">3日（72時間）ごとにリセット</span></span>
+      </div>
+      <div id="mineClock" style="font-family: monospace; font-size: 1.05rem; font-weight: bold; color: #e0f2fe; background: rgba(0,0,0,0.45); padding: 3px 9px; border-radius: 6px; white-space: nowrap;">--:--:--</div>
+    </div>
+
+  </div>
+
+  <!-- 2. 每週軍備競賽日曆 (當天自動亮綠光並顯示剩餘倒數) -->
+  <div style="background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 10px; overflow: hidden; margin-bottom: 12px;">
+    <div style="background: rgba(56, 189, 248, 0.2); padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid rgba(56, 189, 248, 0.3);">
+      <strong style="font-size: 0.92rem; color: #e0f2fe;">
+        <span class="lang-zh">📅 每週軍備競賽日曆（台灣 23:00 準時換日，綠底為今日活動）</span>
+        <span class="lang-ja" style="display:none;">📅 週間軍備競争カレンダー（日本 00:00 切替・緑枠が本日開催中）</span>
+      </strong>
+      <span style="font-size: 0.78rem; color: #fde047;">
+        <span class="lang-zh">※ 週一/四海豚BOSS・週二/五鯊魚BOSS</span>
+        <span class="lang-ja" style="display:none;">※ 月/木イルカBOSS・火/金サメBOSS</span>
+      </span>
+    </div>
+
+    <!-- 表頭 -->
+    <div style="display: grid; grid-template-columns: 16% 24% 35% 25%; background: rgba(15, 23, 42, 0.65); color: #94a3b8; font-size: 0.82rem; font-weight: bold; padding: 7px 6px; text-align: center; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">
+      <div><span class="lang-zh">日期</span><span class="lang-ja" style="display:none;">曜日</span></div>
+      <div><span class="lang-zh">活動主題</span><span class="lang-ja" style="display:none;">テーマ</span></div>
+      <div><span class="lang-zh">今日委任第一順位</span><span class="lang-ja" style="display:none;">推奨委任1位</span></div>
+      <div><span class="lang-zh">剩餘時間</span><span class="lang-ja" style="display:none;">残り時間</span></div>
+    </div>
+
+    <!-- 週一至週日列表 -->
+    <div id="calRow1" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.18);">
+      <div><span class="lang-zh">星期一</span><span class="lang-ja" style="display:none;">月曜日</span></div>
+      <div><span class="lang-zh">🌱 種田發育</span><span class="lang-ja" style="display:none;">🌱 農作発育</span></div>
+      <div><span class="lang-zh">訓練營（2星海森堡留廚房）</span><span class="lang-ja" style="display:none;">訓練所（★2ハイゼンベルク）</span></div>
+      <div id="calStatus1" style="color: #64748b;">—</div>
+    </div>
+
+    <div id="calRow2" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.18);">
+      <div><span class="lang-zh">星期二</span><span class="lang-ja" style="display:none;">火曜日</span></div>
+      <div><span class="lang-zh">🐋 海獸培養</span><span class="lang-ja" style="display:none;">🐋 海獣育成</span></div>
+      <div><span class="lang-zh">海獸培育（用加速前短暫置頂）</span><span class="lang-ja" style="display:none;">海獣育成（加速使用時のみ1位）</span></div>
+      <div id="calStatus2" style="color: #64748b;">—</div>
+    </div>
+
+    <div id="calRow3" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.18);">
+      <div><span class="lang-zh">星期三</span><span class="lang-ja" style="display:none;">水曜日</span></div>
+      <div><span class="lang-zh">🏺 藏品培養</span><span class="lang-ja" style="display:none;">🏺 秘宝育成</span></div>
+      <div><span class="lang-zh">訓練營 ＞ 生產加速 ＞ 種田</span><span class="lang-ja" style="display:none;">訓練所 ＞ 生産加速 ＞ 農作</span></div>
+      <div id="calStatus3" style="color: #64748b;">—</div>
+    </div>
+
+    <div id="calRow4" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.18);">
+      <div><span class="lang-zh">星期四</span><span class="lang-ja" style="display:none;">木曜日</span></div>
+      <div><span class="lang-zh">📦 基地訂單</span><span class="lang-ja" style="display:none;">📦 基地注文</span></div>
+      <div><span class="lang-zh">貿易 / 生產加速（交單時置頂）</span><span class="lang-ja" style="display:none;">貿易 / 生産加速（納品時1位）</span></div>
+      <div id="calStatus4" style="color: #64748b;">—</div>
+    </div>
+
+    <div id="calRow5" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.18);">
+      <div><span class="lang-zh">星期五</span><span class="lang-ja" style="display:none;">金曜日</span></div>
+      <div><span class="lang-zh">🔨 裝備鍛造</span><span class="lang-ja" style="display:none;">🔨 装備鍛造</span></div>
+      <div><span class="lang-zh">鍛造（衝鍛造榜前拉到最頂！）</span><span class="lang-ja" style="display:none;">鍛造（鍛造週は最上部固定！）</span></div>
+      <div id="calStatus5" style="color: #64748b;">—</div>
+    </div>
+
+    <div id="calRow6" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.18);">
+      <div><span class="lang-zh">星期六</span><span class="lang-ja" style="display:none;">土曜日</span></div>
+      <div><span class="lang-zh">⚔️ 城戰殺敵</span><span class="lang-ja" style="display:none;">⚔️ 城戦・討伐</span></div>
+      <div><span class="lang-zh">訓練營 ＞ 生產加速 ＞ 種田</span><span class="lang-ja" style="display:none;">訓練所 ＞ 生産加速 ＞ 農作</span></div>
+      <div id="calStatus6" style="color: #64748b;">—</div>
+    </div>
+
+    <div id="calRow0" style="display: grid; grid-template-columns: 16% 24% 35% 25%; padding: 7px 6px; font-size: 0.85rem; text-align: center; align-items: center;">
+      <div><span class="lang-zh">星期日</span><span class="lang-ja" style="display:none;">日曜日</span></div>
+      <div><span class="lang-zh">🦸 英雄培養</span><span class="lang-ja" style="display:none;">🦸 英雄育成</span></div>
+      <div><span class="lang-zh">訓練營（農經驗＋22:59跨服結算）</span><span class="lang-ja" style="display:none;">訓練所（経験値＋23:59クロス戦）</span></div>
+      <div id="calStatus0" style="color: #64748b;">—</div>
+    </div>
+  </div>
+
+  <!-- 3. S4 英雄委任完整置頂順序對照表 (預設展開，點標題可收合) -->
+  <!-- 3. S4 英雄委任完整置頂順序對照表 (加大欄位間距不擁擠版) -->
+  <details open style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; color: #cbd5e1;">
+    <summary style="cursor: pointer; color: #38bdf8; font-weight: bold; user-select: none; margin-bottom: 8px;">
+      <span class="lang-zh">⚓ S4 英雄委任完整置頂順序對照表（點擊可收合／展開）</span>
+      <span class="lang-ja" style="display:none;">⚓ S4 英雄委任優先順位一覧表（クリックで開閉）</span>
+    </summary>
+
+    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; background: rgba(56, 189, 248, 0.2); color: #e0f2fe; font-weight: bold; padding: 7px 10px; border-radius: 6px 6px 0 0;">
+      <div><span class="lang-zh">使用時機</span><span class="lang-ja" style="display:none;">タイミング</span></div>
+      <div><span class="lang-zh">第一位(置頂)</span><span class="lang-ja" style="display:none;">1位(最上部)</span></div>
+      <div><span class="lang-zh">完整置頂順序</span><span class="lang-ja" style="display:none;">優先順位</span></div>
+      <div><span class="lang-zh">操作提醒</span><span class="lang-ja" style="display:none;">操作メモ</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); align-items: center; line-height: 1.5;">
+      <div style="font-weight: bold;"><span class="lang-zh">平時日常掛機</span><span class="lang-ja" style="display:none;">通常放置</span></div>
+      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">訓練營</span><span class="lang-ja" style="display:none;">訓練所</span></div>
+      <div><span class="lang-zh">訓練營 ＞ 生產 ＞ 種田 ＞ 貿易 ＞ 建造 ＞ 鍛造 ＞ 海獸</span><span class="lang-ja" style="display:none;">訓練所 ＞ 生産 ＞ 農作 ＞ 貿易 ＞ 建造 ＞ 鍛造 ＞ 海獣</span></div>
+      <div><span class="lang-zh">2星海森堡留廚房/農田位</span><span class="lang-ja" style="display:none;">★2ハイゼンベルクを農園枠に維持</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); align-items: center; line-height: 1.5;">
+      <div style="font-weight: bold;"><span class="lang-zh">週五裝備鍛造</span><span class="lang-ja" style="display:none;">金曜装備鍛造</span></div>
+      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">鍛造</span><span class="lang-ja" style="display:none;">鍛造</span></div>
+      <div><span class="lang-zh">鍛造 ＞ 訓練營 ＞ 生產加速 ＞ 其餘項目</span><span class="lang-ja" style="display:none;">鍛造 ＞ 訓練所 ＞ 生産加速 ＞ その他</span></div>
+      <div><span class="lang-zh">衝榜結束務必切回訓練營</span><span class="lang-ja" style="display:none;">終了後は必ず訓練所1位に戻す</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); align-items: center; line-height: 1.5;">
+      <div style="font-weight: bold;"><span class="lang-zh">週二海獸培養</span><span class="lang-ja" style="display:none;">火曜海獣育成</span></div>
+      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">海獸培育</span><span class="lang-ja" style="display:none;">海獣育成</span></div>
+      <div><span class="lang-zh">海獸培育 ＞ 訓練營 ＞ 生產加速 ＞ 其餘項目</span><span class="lang-ja" style="display:none;">海獣育成 ＞ 訓練所 ＞ 生産加速 ＞ その他</span></div>
+      <div><span class="lang-zh">消耗加速或收成前短暫切換</span><span class="lang-ja" style="display:none;">加速消費や受取の直前のみ切替</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 18% 15% 37% 30%; column-gap: 12px; padding: 9px 10px; align-items: center; line-height: 1.5;">
+      <div style="font-weight: bold;"><span class="lang-zh">週四基地訂單</span><span class="lang-ja" style="display:none;">木曜基地注文</span></div>
+      <div style="color: #fde047; font-weight: bold;"><span class="lang-zh">貿易 / 生產</span><span class="lang-ja" style="display:none;">貿易 / 生産</span></div>
+      <div><span class="lang-zh">貿易 / 生產 ＞ 訓練營 ＞ 種田 ＞ 其餘項目</span><span class="lang-ja" style="display:none;">貿易 / 生産 ＞ 訓練所 ＞ 農作 ＞ その他</span></div>
+      <div><span class="lang-zh">大量交付訂單衝榜時短暫切換</span><span class="lang-ja" style="display:none;">大量納品ランキング時のみ切替</span></div>
+    </div>
+  </details>
+
+</div>
+
+<script>
+(function() {
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function updateHub() {
+    var now = new Date();
+    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    var serverNow = new Date(utcMs + 9 * 3600000);
+    var day = serverNow.getDay();
+
+    var nextReset = new Date(serverNow.getTime());
+    nextReset.setDate(nextReset.getDate() + 1);
+    nextReset.setHours(0, 0, 0, 0);
+    var diff = Math.max(0, nextReset - serverNow);
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    var str = pad(h) + ':' + pad(m) + ':' + pad(s);
+
+    var targetDiff = diff;
+    var zhEl = document.getElementById('resetTitleZh');
+    var jaEl = document.getElementById('resetTitleJa');
+    if (day === 0 && serverNow.getHours() < 23) {
+      var cs = new Date(serverNow.getTime());
+      cs.setHours(23, 59, 0, 0);
+      targetDiff = Math.max(0, cs - serverNow);
+      var ch = Math.floor(targetDiff / 3600000);
+      var cm = Math.floor((targetDiff % 3600000) / 60000);
+      var csec = Math.floor((targetDiff % 60000) / 1000);
+      document.getElementById('resetClock').textContent = pad(ch) + ':' + pad(cm) + ':' + pad(csec);
+      if (zhEl) zhEl.innerHTML = '🏆 週日跨服積分結算倒數<br><span style="font-size:0.76rem;color:#fde68a;font-weight:normal;">台灣 22:59（日本 23:59）結算排行！</span>';
+      if (jaEl) jaEl.innerHTML = '🏆 クロスサーバー戦集計締切まで<br><span style="font-size:0.76rem;color:#fde68a;font-weight:normal;">日本 23:59（台灣 22:59）ランキング集計！</span>';
+    } else {
+      document.getElementById('resetClock').textContent = str;
+    }
+
+    var box = document.getElementById('resetBox');
+    if (box) {
+      box.style.background = targetDiff < 3600000 ? 'rgba(239, 68, 68, 0.28)' : 'rgba(245, 158, 11, 0.16)';
+      box.style.borderColor = targetDiff < 3600000 ? 'rgba(239, 68, 68, 0.8)' : 'rgba(245, 158, 11, 0.55)';
+    }
+
+    var mineAnchor = Date.UTC(2026, 11, 14, 15, 0, 0);
+    var cycle = 72 * 3600 * 1000;
+    var mineRem = (mineAnchor - Date.now()) % cycle;
+    if (mineRem <= 0) mineRem += cycle;
+    var mh = Math.floor(mineRem / 3600000);
+    var mm = Math.floor((mineRem % 3600000) / 60000);
+    var ms = Math.floor((mineRem % 60000) / 1000);
+    document.getElementById('mineClock').textContent = pad(mh) + ':' + pad(mm) + ':' + pad(ms);
+
+    for (var d = 0; d < 7; d++) {
+      var row = document.getElementById('calRow' + d);
+      var st = document.getElementById('calStatus' + d);
+      if (!row || !st) continue;
+      if (d === day) {
+        row.style.background = 'rgba(34, 197, 94, 0.25)';
+        row.style.color = '#ffffff';
+        row.style.fontWeight = 'bold';
+        st.style.color = '#4ade80';
+        st.style.fontFamily = 'monospace';
+        st.textContent = '🔥 ' + str;
+      } else {
+        row.style.background = 'transparent';
+        row.style.color = '#cbd5e1';
+        row.style.fontWeight = 'normal';
+        st.style.color = '#64748b';
+        st.style.fontFamily = 'inherit';
+        st.textContent = '—';
+      }
+    }
+  }
+  updateHub();
+  setInterval(updateHub, 1000);
+})();
+</script>
+
+
   <!-- ================= 分頁一：6×6 補給自動排列 ================= -->
   <div id="pageSupply">
     <section>
