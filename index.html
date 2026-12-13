@@ -1577,5 +1577,80 @@
 
       init();
     </script>
+<!-- 基礎防右鍵與 F12 開發者工具快捷鍵防護 -->
+<script>
+(function() {
+  // 1. 停用滑鼠右鍵選單
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  // 2. 停用 F12、Ctrl+Shift+I/J/C、Ctrl+U、Ctrl+S
+  document.addEventListener('keydown', function(e) {
+    if (
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+      (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
+})();
+</script>
+<!-- ==================== 黃金梅利號聯盟專屬防盜與 F12 偵測防護 ==================== -->
+<div id="merryGuardOverlay" style="display:none; position:fixed; inset:0; z-index:999999; background:#090d16; color:#f8fafc; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px; font-family:'Microsoft JhengHei',sans-serif;">
+  <div style="font-size:3rem; margin-bottom:12px;">⚓</div>
+  <h2 style="color:#38bdf8; margin:0 0 10px 0; font-size:1.4rem;">黃金梅利號聯盟專屬工具</h2>
+  <p style="color:#cbd5e1; max-width:420px; line-height:1.6; margin:0 0 16px 0; font-size:0.95rem;">
+    本工具與攻略資料由「黃金梅利號」聯盟辛苦整理製作，僅供盟友與交流使用。<br>
+    <span style="color:#fca5a5; font-weight:bold;">請勿開啟開發者工具竊取、修改或冒用本網站原始碼！</span>
+  </p>
+  <p style="color:#64748b; font-size:0.82rem; margin:0;">（關閉開發者工具視窗後，頁面將自動恢復正常顯示）</p>
+</div>
+
+<script>
+(function() {
+  // 1. 封鎖右鍵選單
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  // 2. 封鎖 F12、Ctrl+Shift+I/J/C、Ctrl+U、Ctrl+S
+  document.addEventListener('keydown', function(e) {
+    var key = e.key ? e.key.toUpperCase() : '';
+    if (
+      key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+      (e.ctrlKey && (key === 'U' || key === 'S')) ||
+      (e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'C')) ||
+      (e.metaKey && (key === 'U' || key === 'S'))
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // 3. 偵測電腦版強行開啟側邊/底部開發者工具 (排除手機與平板裝置避免誤判)
+  var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  function checkDevTools() {
+    if (isMobile) return;
+    var overlay = document.getElementById('merryGuardOverlay');
+    if (!overlay) return;
+    var widthThreshold = window.outerWidth - window.innerWidth > 180;
+    var heightThreshold = window.outerHeight - window.innerHeight > 180;
+    if (widthThreshold || heightThreshold) {
+      overlay.style.display = 'flex';
+    } else {
+      overlay.style.display = 'none';
+    }
+  }
+
+  window.addEventListener('resize', checkDevTools);
+  setInterval(checkDevTools, 1000);
+})();
+</script>
+<!-- ==================== 防護結束 ==================== -->
+
   </body>
 </html>
