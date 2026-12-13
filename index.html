@@ -65,10 +65,11 @@
       <span class="lang-zh">📅 <strong>每日必做：</strong>記得前往官網領取每日打卡獎勵！</span>
       <span class="lang-ja" style="display:none;">📅 <strong>毎日のお願い：</strong>公式サイトで毎日チェックイン報酬を受取！</span>
     </div>
-    <button type="button" id="topCheckinBtn" style="background: #f59e0b; color: #0f172a; font-weight: 800; padding: 8px 16px; border-radius: 8px; font-size: 0.98rem; white-space: nowrap;">
+    <a href="https://www.gamermall.net/global/flot/recharge" target="_blank" rel="noopener noreferrer" style="background: #f59e0b; color: #0f172a; font-weight: 800; padding: 8px 16px; border-radius: 8px; font-size: 0.98rem; white-space: nowrap; text-decoration: none; display: inline-block;">
       <span class="lang-zh">前往官網每日打卡 ↗</span>
       <span class="lang-ja" style="display:none;">毎日チェックインへ ↗</span>
-    </button>
+    </a>
+
   </div>
 
   <header>
@@ -83,6 +84,28 @@
   </header>
 
   <div id="dailyEventBar" style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 9px; padding: 8px 12px; margin-top: 10px; font-size: 0.88rem; color: #e0f2fe; display: flex; align-items: center; gap: 6px;"></div>
+
+  <!-- ⚡ 家園體力回滿倒數計時器（雙語版） -->
+  <div style="background: #1e293b; border: 1px solid rgba(52, 211, 153, 0.5); border-radius: 10px; padding: 10px 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+    <div style="font-size: 0.9rem; color: #6ee7b7; font-weight: 700;">
+      <span class="lang-zh">⚡ 家園體力計時（4分/1點，上限200）</span>
+      <span class="lang-ja" style="display:none;">⚡ ホームスタミナ通知（4分/1回復・上限200）</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+      <input type="number" id="curStaminaInput" min="0" max="199" placeholder="目前體力" style="width: 86px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 5px 8px; border-radius: 6px; font-size: 0.85rem;" />
+      <button type="button" onclick="startStaminaTimer()" style="background: #10b981; color: #0f172a; font-weight: 700; padding: 5px 10px; border-radius: 6px; font-size: 0.85rem;">
+        <span class="lang-zh">開始倒數</span>
+        <span class="lang-ja" style="display:none;">計測開始</span>
+      </button>
+      <button type="button" onclick="resetStaminaTimer()" style="background: #334155; color: #cbd5e1; padding: 5px 8px; border-radius: 6px; font-size: 0.8rem;">
+        <span class="lang-zh">重置</span>
+        <span class="lang-ja" style="display:none;">解除</span>
+      </button>
+    </div>
+    <div id="staminaStatusText" style="width: 100%; font-size: 0.84rem; color: #fde68a; display: none; border-top: 1px dashed #334155; padding-top: 6px; margin-top: 2px;"></div>
+  </div>
+
+
   <section>
     <h2 data-i18n="secImg">📷 遊戲背包截圖對照板（免切畫面）</h2>
     <div class="btn-row">
@@ -1133,6 +1156,78 @@
     calcStarNeed();
     calcWheelNeed();
     showCheckinPopup();
+    let staminaTimerId = null;
+    function startStaminaTimer() {
+      const inp = document.getElementById('curStaminaInput');
+      const cur = parseInt(inp.value, 10);
+      const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
+      if (isNaN(cur) || cur < 0 || cur >= 200) {
+        alert(isJa ? '0〜199の現在スタミナを入力してください！' : '請輸入 0 ～ 199 之間的目前體力數值！');
+        return;
+      }
+      const needPts = 200 - cur;
+      const fullTimeMs = Date.now() + needPts * 4 * 60 * 1000;
+      try {
+        localStorage.setItem('merry_stamina_full_ms', String(fullTimeMs));
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission();
+        }
+      } catch (e) {}
+      runStaminaLoop();
+    }
+
+    function resetStaminaTimer() {
+      try { localStorage.removeItem('merry_stamina_full_ms'); } catch (e) {}
+      if (staminaTimerId) clearInterval(staminaTimerId);
+      const box = document.getElementById('staminaStatusText');
+      if (box) { box.style.display = 'none'; box.textContent = ''; }
+    }
+
+    function runStaminaLoop() {
+      if (staminaTimerId) clearInterval(staminaTimerId);
+      const updateFn = () => {
+        const box = document.getElementById('staminaStatusText');
+        if (!box) return;
+        let fullMs = 0;
+        try { fullMs = parseInt(localStorage.getItem('merry_stamina_full_ms') || '0', 10); } catch (e) {}
+        if (!fullMs) { box.style.display = 'none'; return; }
+
+        const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
+        const remainMs = fullMs - Date.now();
+        box.style.display = 'block';
+
+        if (remainMs <= 0) {
+          box.style.color = '#f87171';
+          box.textContent = isJa
+            ? '🔔 【上限200到達！】スタミナが満タンです！今すぐログインして消費しよう！'
+            : '🔔 【體力已滿 200！】家園體力已補滿，快上線消耗避免溢出浪費！';
+          clearInterval(staminaTimerId);
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification(isJa ? 'スタミナ満タン通知 (200/200)' : '⚡ 家園體力已補滿 (200/200)！');
+            }
+          } catch (e) {}
+          return;
+        }
+
+        const remainSec = Math.ceil(remainMs / 1000);
+        const estCur = Math.max(0, 200 - Math.ceil(remainMs / (4 * 60 * 1000)));
+        const hh = Math.floor(remainSec / 3600);
+        const mm = Math.floor((remainSec % 3600) / 60);
+        const ss = remainSec % 60;
+        const d = new Date(fullMs);
+        const endStr = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+
+        box.style.color = '#fde68a';
+        box.textContent = isJa
+          ? '⏳ 推算現在値：約 ' + estCur + ' / 200｜満タン予定 ' + endStr + '（残り ' + hh + '時間' + mm + '分' + ss + '秒）'
+          : '⏳ 推算目前體力：約 ' + estCur + ' / 200｜預計 ' + endStr + ' 回滿（剩餘 ' + hh + ' 小時 ' + mm + ' 分 ' + ss + ' 秒）';
+      };
+      updateFn();
+      staminaTimerId = setInterval(updateFn, 1000);
+    }
+
+    runStaminaLoop();
     init();
   </script>
 </body>
