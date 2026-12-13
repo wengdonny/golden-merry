@@ -143,6 +143,10 @@
         <button type="button" onclick="savePreset(2)" style="flex:1; font-size:0.82rem; background:#1e293b; border:1px solid #fbbf24; color:#fbbf24;">💾 存為組合2</button>
         <button type="button" onclick="loadPreset(2)" style="flex:1; font-size:0.82rem; background:#0f172a; border:1px solid #334155;">📂 讀組合2</button>
       </div>
+
+    <div id="presetPreviewBox" style="background:#0b1120; border:1px solid var(--card-border); border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:0.8rem; color:#cbd5e1; display:flex; flex-direction:column; gap:5px;"></div>
+
+
       <div class="btn-row">
         <button class="primary" style="flex:1" onclick="solveBoard()" data-i18n="btnCalc">⚡ 計算 36 格全滿擺法</button>
         <button class="danger" onclick="clearAll()" data-i18n="btnClear">清空</button>
@@ -622,6 +626,7 @@
       function init() { renderShapeGrid(); renderSelectedList(); renderEmptyBoard(); }
       function setLang(lang) {
         currentLang = lang;
+        renderPresetPreview();
         document.getElementById('btnZh').classList.toggle('active', lang === 'zh');
         document.getElementById('btnJa').classList.toggle('active', lang === 'ja');
         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1028,17 +1033,84 @@
         box.appendChild(l1); box.appendChild(l2); box.appendChild(l3);
       }
 
+      function renderPresetPreview() {
+        const box = document.getElementById('presetPreviewBox');
+        if (!box) return;
+        const isJa = (typeof currentLang !== 'undefined' && currentLang === 'ja');
+        box.textContent = '';
+        [1, 2].forEach(slot => {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px;';
+          const leftWrap = document.createElement('div');
+          leftWrap.style.cssText = 'flex:1; word-break:break-all;';
+
+          let raw = null;
+          try { raw = localStorage.getItem('merry_supply_preset_' + slot); } catch (e) {}
+          const title = document.createElement('strong');
+          title.style.color = slot === 1 ? '#38bdf8' : '#fbbf24';
+          title.textContent = (isJa ? '📦 セット' + slot + '：' : '📦 組合 ' + slot + '：');
+          leftWrap.appendChild(title);
+
+          if (!raw) {
+            const empty = document.createElement('span');
+            empty.style.color = '#64748b';
+            empty.textContent = isJa ? '（未保存）' : '（尚未儲存）';
+            leftWrap.appendChild(empty);
+            row.appendChild(leftWrap);
+          } else {
+            const arr = JSON.parse(raw);
+            const summary = arr.map(it => (it.must ? '★' : '') + it.name.replace('4格-', '') + (it.stat ? '[' + it.stat + ']' : '')).join('、');
+            const txt = document.createElement('span');
+            txt.textContent = (isJa ? '計' + arr.length + '個｜' : '共 ' + arr.length + ' 件｜') + summary;
+            leftWrap.appendChild(txt);
+            row.appendChild(leftWrap);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'danger';
+            delBtn.style.cssText = 'padding:2px 7px; font-size:0.75rem; border-radius:5px; white-space:nowrap;';
+            delBtn.textContent = isJa ? '🗑 削除' : '🗑 清空';
+            delBtn.onclick = () => deletePreset(slot);
+            row.appendChild(delBtn);
+          }
+          box.appendChild(row);
+        });
+      }
+
+      function deletePreset(slot) {
+        try { localStorage.removeItem('merry_supply_preset_' + slot); } catch (e) {}
+        renderPresetPreview();
+      }
+
       function savePreset(slot) {
         if (!selectedItems.length) { alert(currentLang === 'ja' ? '先にパーツを選択してください！' : '請先在待選清單加入方塊再儲存！'); return; }
-        try { localStorage.setItem('merry_supply_preset_' + slot, JSON.stringify(selectedItems)); alert(currentLang === 'ja' ? '✔ セット' + slot + 'に保存しました！' : '✔ 已將目前 ' + selectedItems.length + ' 件補給存為「組合 ' + slot + '」！'); } catch (e) {}
+        try {
+          localStorage.setItem('merry_supply_preset_' + slot, JSON.stringify(selectedItems));
+          renderPresetPreview();
+          alert(currentLang === 'ja' ? '✔ セット' + slot + 'に保存しました！' : '✔ 已將目前 ' + selectedItems.length + ' 件補給存為「組合 ' + slot + '」！');
+        } catch (e) {}
       }
+
       function loadPreset(slot) {
         try {
           const raw = localStorage.getItem('merry_supply_preset_' + slot);
           if (!raw) { alert(currentLang === 'ja' ? '保存されたデータがありません！' : '組合 ' + slot + ' 尚未儲存任何配置！'); return; }
-          selectedItems = JSON.parse(raw); renderSelectedList(); solveBoard();
+          selectedItems = JSON.parse(raw);
+          renderSelectedList();
+          solveBoard();
         } catch (e) {}
       }
+
+      function loadPreset(slot) {
+        try {
+          const raw = localStorage.getItem('merry_supply_preset_' + slot);
+          if (!raw) { alert(currentLang === 'ja' ? '保存されたデータがありません！' : '組合 ' + slot + ' 尚未儲存任何配置！'); return; }
+          selectedItems = JSON.parse(raw);
+          renderSelectedList();
+          solveBoard();
+        } catch (e) {}
+      }
+
 
       let staminaTimerId = null, staminaFullMs = 0;
       function startStaminaTimer() {
@@ -1134,24 +1206,11 @@
       updateDailyBanner();
       calcStarNeed();
       calcWheelNeed();
-      showCheckinPopup();
-      init();
-        const lbl = document.createElement('label'); lbl.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.92rem;color:#fde68a;cursor:pointer;margin-bottom:14px;user-select:none;';
-        const chk = document.createElement('input'); chk.type = 'checkbox'; chk.style.cssText = 'width:17px;height:17px;accent-color:#f59e0b;cursor:pointer;';
-        lbl.appendChild(chk); lbl.appendChild(document.createTextNode(isJa ? '本日はチェックイン済み（今日は再表示しない）' : '今日已打卡，今日不再提醒'));
-        const closeBtn = document.createElement('button'); closeBtn.type = 'button';
-        closeBtn.style.cssText = 'width:100%;background:#334155;color:#f8fafc;padding:9px;border-radius:8px;font-size:0.92rem;cursor:pointer;border:none;';
-        closeBtn.textContent = isJa ? '閉じる' : '關閉視窗';
-        const closeFn = () => { if (chk.checked) { try { localStorage.setItem('merry_checkin_hide_date', getTodayStr()); } catch (e) {} } overlay.remove(); };
-        goBtn.onclick = () => { window.open('https://www.' + 'gamermall.net/global/flot/recharge', '_blank'); closeFn(); };
-        closeBtn.onclick = closeFn;
-        box.appendChild(title); box.appendChild(desc); box.appendChild(goBtn); box.appendChild(lbl); box.appendChild(closeBtn);
-        overlay.appendChild(box); document.body.appendChild(overlay);
-
       updateDailyBanner();
       calcStarNeed();
       calcWheelNeed();
       showCheckinPopup();
+      renderPresetPreview();
       init();
     </script>
   </body>
