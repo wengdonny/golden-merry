@@ -305,6 +305,28 @@
 
   <!-- ================= 分頁一：6×6 補給自動排列 ================= -->
   <div id="pageSupply">
+    <section style="border-color: rgba(52, 211, 153, 0.5);">
+      <h2 style="color: #6ee7b7;">
+        <span class="lang-zh">⚡ 家園體力回滿倒數器（4分/1點，上限200）</span>
+        <span class="lang-ja" style="display:none;">⚡ ホームスタミナ通知（4分/1回復・上限200）</span>
+      </h2>
+      <div style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px;">
+        <span class="lang-zh">輸入目前體力開始倒數，重新整理頁面會自動重置清空：</span>
+        <span class="lang-ja" style="display:none;">現在のスタミナを入力して計測開始（ページ再読込で自動リセット）：</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <input type="number" id="curStaminaInput" min="0" max="199" placeholder="輸入目前體力" style="flex: 1; min-width: 110px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 8px 10px; border-radius: 8px; font-size: 0.92rem;" />
+        <button type="button" onclick="startStaminaTimer()" style="background: #10b981; color: #0f172a; font-weight: 800; padding: 8px 14px; border-radius: 8px;">
+          <span class="lang-zh">開始倒數</span>
+          <span class="lang-ja" style="display:none;">計測開始</span>
+        </button>
+        <button type="button" onclick="resetStaminaTimer()" style="background: #334155; color: #cbd5e1; padding: 8px 12px; border-radius: 8px;">
+          <span class="lang-zh">重置</span>
+          <span class="lang-ja" style="display:none;">解除</span>
+        </button>
+      </div>
+      <div id="staminaStatusText" style="font-size: 0.88rem; color: #fde68a; display: none; border-top: 1px dashed #334155; padding-top: 8px; margin-top: 10px;"></div>
+    </section>
     <section>
       <h2 data-i18n="secImg">📷 遊戲背包截圖對照板（免切畫面）</h2>
       <div class="btn-row">
@@ -369,28 +391,6 @@
 
   <!-- ================= 分頁二：家園體力計時 ＆ 資源計算機 ================= -->
   <div id="pageTools" style="display:none;">
-    <section style="border-color: rgba(52, 211, 153, 0.5);">
-      <h2 style="color: #6ee7b7;">
-        <span class="lang-zh">⚡ 家園體力回滿倒數器（4分/1點，上限200）</span>
-        <span class="lang-ja" style="display:none;">⚡ ホームスタミナ通知（4分/1回復・上限200）</span>
-      </h2>
-      <div style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px;">
-        <span class="lang-zh">輸入目前體力開始倒數，重新整理頁面會自動重置清空：</span>
-        <span class="lang-ja" style="display:none;">現在のスタミナを入力して計測開始（ページ再読込で自動リセット）：</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <input type="number" id="curStaminaInput" min="0" max="199" placeholder="輸入目前體力" style="flex: 1; min-width: 110px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 8px 10px; border-radius: 8px; font-size: 0.92rem;" />
-        <button type="button" onclick="startStaminaTimer()" style="background: #10b981; color: #0f172a; font-weight: 800; padding: 8px 14px; border-radius: 8px;">
-          <span class="lang-zh">開始倒數</span>
-          <span class="lang-ja" style="display:none;">計測開始</span>
-        </button>
-        <button type="button" onclick="resetStaminaTimer()" style="background: #334155; color: #cbd5e1; padding: 8px 12px; border-radius: 8px;">
-          <span class="lang-zh">重置</span>
-          <span class="lang-ja" style="display:none;">解除</span>
-        </button>
-      </div>
-      <div id="staminaStatusText" style="font-size: 0.88rem; color: #fde68a; display: none; border-top: 1px dashed #334155; padding-top: 8px; margin-top: 10px;"></div>
-    </section>
 
     <section>
       <h2>
