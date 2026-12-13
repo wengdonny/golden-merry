@@ -58,14 +58,9 @@
 </head>
 <body>
   <!-- 全頁極淡斜向背景浮水印（不擋點擊、不影響閱讀） -->
-  <div style="position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around; opacity: 0.045; transform: rotate(-24deg) scale(1.3); user-select: none;">
-    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
-    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
-    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
-    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
-    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
-    <div style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; padding: 40px 36px; white-space: nowrap; letter-spacing: 2px;">Donny</div>
-  </div>
+  <!-- 全頁隨機動態浮水印層（不擋點擊、不影響閱讀） -->
+  <div id="randomWatermarkLayer" style="position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; user-select: none;"></div>
+
 
   <!-- 頂部常駐導覽列（左上 ☰ 選單 ＋ 右上常駐語言切換） -->
   <div style="position: sticky; top: 0; z-index: 900; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--card-border); padding: 8px 4px; margin: -14px -4px 12px -4px; display: flex; justify-content: space-between; align-items: center;">
@@ -283,9 +278,134 @@
       <div id="statGuideBox" style="display:none; margin-top:12px; border-top:1px solid var(--card-border); padding-top:10px; font-size:0.86rem;"></div>
     </section>
 
-    <section>
-      <h2 style="margin-bottom:0; cursor:pointer;" onclick="const b=document.getElementById('ruleGuideBox'),t=document.getElementById('btnRuleToggle'),h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合閱讀 ▲'):(currentLang==='ja'?'開く ▼':'展開閱讀 ▼');">
-        <span class="lang-zh">💡 新手避坑、基地委任與每日必做鐵則</span>
+<section>
+  <h2 style="margin-bottom:0; cursor:pointer;" onclick="var b=document.getElementById('s4RecycleBox');var t=document.getElementById('btnS4RecycleToggle');var h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合閱讀 ▲'):(currentLang==='ja'?'開く ▼':'展開閱讀 ▼');">
+    <span class="lang-zh">♻️ S4 垃圾回收廠、屬性效益與英雄補給搭配</span>
+    <span class="lang-ja" style="display:none;">♻️ S4 リサイクル工場・ステータス効率・英雄補給編成</span>
+    <button type="button" id="btnS4RecycleToggle" style="padding:4px 10px; font-size:0.8rem;">展開閱讀 ▼</button>
+  </h2>
+  <div id="s4RecycleBox" style="display:none; margin-top:12px; border-top:1px solid var(--card-border); padding-top:12px; font-size:0.85rem; line-height:1.6;">
+    <div class="lang-zh">
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">一、解鎖條件與生產規則</div>
+      <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0; margin-bottom:14px;">
+        <div>進入 <strong style="color:#fbbf24;">S4 賽季</strong>且玩家等級達到 <strong style="color:#fbbf24;">61 級</strong>後，即可解鎖「垃圾回收廠」。消耗英雄碎片或垃圾袋，可獲得生產進度：</div>
+        <table style="width:100%; border-collapse:collapse; margin:8px 0; text-align:center; background:#1e293b;">
+          <tr style="background:rgba(251,191,36,0.18); color:#fbbf24;"><th style="padding:5px; border:1px solid #334155;">英雄碎片品質</th><th style="padding:5px; border:1px solid #334155;">每個碎片提供進度</th></tr>
+          <tr><td style="padding:5px; border:1px solid #334155; color:#facc15;">黃色・傳說</td><td style="padding:5px; border:1px solid #334155;"><strong>10 點</strong></td></tr>
+          <tr><td style="padding:5px; border:1px solid #334155; color:#c084fc;">紫色・史詩</td><td style="padding:5px; border:1px solid #334155;"><strong>2 點</strong></td></tr>
+          <tr><td style="padding:5px; border:1px solid #334155; color:#60a5fa;">藍色・稀有</td><td style="padding:5px; border:1px solid #334155;"><strong>1 點</strong></td></tr>
+        </table>
+        <div>• <strong style="color:#38bdf8;">普通生產：</strong>每累積 <strong>100 點</strong>進度可進行 1 次普通生產。</div>
+        <div>• <strong style="color:#38bdf8;">高級生產：</strong>每完成 10 次普通生產，<strong>額外觸發 1 次高級生產</strong>（不消耗進度）。即每 1,000 點進度＝10 次普通＋1 次高級。</div>
+      </div>
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">二、補給 11 個品質階段與產出機率</div>
+      <div style="background:#0f172a; border-left:3px solid #f59e0b; padding:8px 10px; border-radius:6px; color:#e2e8f0; margin-bottom:14px;">
+        <div style="margin-bottom:6px;">從藍色 5 星開始，使用 <strong>3 件同品質、同屬性</strong>的補給可合成高一階（<span style="color:#fca5a5;">注意：升階後屬性會重新隨機產生</span>）：</div>
+        <div style="background:#1e293b; padding:6px 8px; border-radius:4px; text-align:center; font-weight:700; color:#fde047; margin-bottom:8px;">藍 5 星 → 紫 4 星 → 紫 5 星 → 黃 3 星 → 黃 4 星 → 黃 5 星 → 紅 1 星 → 紅 2 星 → 紅 3 星 → 紅 4 星 → 紅 5 星</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <table style="width:100%; border-collapse:collapse; text-align:center; background:#1e293b;">
+            <tr style="background:rgba(56,189,248,0.18); color:#38bdf8;"><th colspan="2" style="padding:4px; border:1px solid #334155;">普通生產機率</th></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>48%</strong></td><td style="padding:4px; border:1px solid #334155;">2 件史詩 4 星（紫 4 星）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>31%</strong></td><td style="padding:4px; border:1px solid #334155;">2 件史詩 5 星（紫 5 星）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>21%</strong></td><td style="padding:4px; border:1px solid #334155;">2 件傳說 3 星（黃 3 星）</td></tr>
+          </table>
+          <table style="width:100%; border-collapse:collapse; text-align:center; background:#1e293b;">
+            <tr style="background:rgba(251,191,36,0.18); color:#fbbf24;"><th colspan="2" style="padding:4px; border:1px solid #334155;">高級生產機率</th></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>50%</strong></td><td style="padding:4px; border:1px solid #334155;">2 件傳說 3 星（黃 3 星）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>30%</strong></td><td style="padding:4px; border:1px solid #334155;">4 件傳說 4 星（黃 4 星）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>20%</strong></td><td style="padding:4px; border:1px solid #334155;">3 件傳說 5 星（黃 5 星）</td></tr>
+          </table>
+        </div>
+        <div style="margin-top:6px; color:#94a3b8;">💡 生產進度取得管道有限，建議留意「每日特惠禮包」中的垃圾袋。</div>
+      </div>
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">三、屬性效益門檻與 18 種詞條篩選</div>
+      <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+        <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#34d399;">壓制與威懾（最核心）：</strong>坦克優先「威懾」降傷，輸出選「壓制」增傷。壓制建議先堆至約 <strong style="color:#fbbf24;">2,000 點</strong>（超過約 2,020 點後每加 100 點增傷不到 1%），達標後改選同品質<strong style="color:#fbbf24;">競技增傷</strong>。</div>
+        <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#34d399;">護甲與抗性增強：</strong>看加成後的實際雙防，達到約 <strong style="color:#fbbf24;">2,500</strong> 即可，再往上邊際效益明顯降低。</div>
+        <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#38bdf8;">生命 / 攻擊 / 技能強度：</strong>採<strong>獨立乘算</strong>，可與既有增減傷相乘疊加，優先度僅次於增減傷。坦克主堆生命，輸出依主要傷害來源選攻擊或技能強度。</div>
+        <div style="background:#0f172a; border-left:3px solid #94a3b8; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#cbd5e1;">其他低效益機制說明：</strong><br>• <strong>固傷增減：</strong>8 件紅 3 星固傷減免僅減 64 萬（對 500 萬傷害僅降 12.8%），遠不如同品質競技減傷（35%）。<br>• <strong>破除 / 穿透 / 攻速：</strong>破除僅針對單一傷害類型；固定穿透易被高百分比雙防稀釋；攻速受冰寒核芯與控場限制難發揮。<br>• <strong>高傷防禦 / 低傷增強：</strong>有觸發門檻（如 5,000 萬血坦克需單次受傷超 1,250 萬才觸發高傷防禦），僅適合瑟琳娜、蜜雪兒等後排功能角帶 1～2 件。</div>
+        <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#38bdf8;">6×6 格子規劃基準：</strong>共 36 格。藍 5 星～紅 4 星占 <strong>4 格</strong>（紅 5 星占 <strong>3 格</strong>）。因形狀隨機難完美拼滿，建議以<strong style="color:#fbbf24;">每名英雄 8 件（32 格）</strong>規劃資源。</div>
+        <div style="background:#0f172a; border-left:3px solid #ef4444; padding:8px 10px; border-radius:6px; color:#e2e8f0;">
+          <div style="margin-bottom:4px;"><strong style="color:#e2e8f0;">📋 全部 18 種隨機屬性：</strong>壓制、威懾、護甲增強、抗性增強、生命、攻擊、技能強度、競技增傷、競技減傷、攻擊破除、技強破除、護甲穿透、抗性穿透、固傷增加、固傷減少、攻擊速度、高傷防禦、低傷增強。</div>
+          <strong style="color:#fca5a5;">🗑️ 優先當作合成素材（狗糧）的 9 種詞條：</strong>攻擊破除、技強破除、護甲穿透、抗性穿透、固傷增加、固傷減少、攻擊速度、高傷防禦、低傷增強。<br>
+          <span style="color:#94a3b8;">（※ 例外：秦璃需保留「抗性穿透」；修女瑟琳娜、蜜雪兒等後排功能型英雄可帶 1～2 件「高傷防禦」。）</span>
+        </div>
+      </div>
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">四、S4 熱門英雄補給搭配速查</div>
+      <table style="width:100%; border-collapse:collapse; background:#1e293b; font-size:0.85rem;">
+        <tr style="background:rgba(251,191,36,0.18); color:#fbbf24; text-align:left;"><th style="padding:6px 8px; border:1px solid #334155; width:30%;">英雄名稱</th><th style="padding:6px 8px; border:1px solid #334155;">推薦補給詞條與配置順序</th></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>永生老喬、蘭博</strong></td><td style="padding:6px 8px; border:1px solid #334155;">先將<strong>壓制</strong>提升至約 2,000 點 → 搭配<strong>競技增傷</strong> → 補主要傷害來源（<strong>攻擊</strong>或<strong>技能強度</strong>）。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>霧隱千代</strong></td><td style="padding:6px 8px; border:1px solid #334155;">以<strong>攻擊</strong>、<strong>競技增傷</strong>為主。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>秦璃</strong></td><td style="padding:6px 8px; border:1px solid #334155;">以<strong>抗性穿透</strong>、<strong>競技增傷</strong>為主。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>雷教授</strong></td><td style="padding:6px 8px; border:1px solid #334155;">以<strong>競技增傷</strong>、<strong>技能強度</strong>為主。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>自由鬥士、探案雙子星</strong></td><td style="padding:6px 8px; border:1px solid #334155;">優先<strong>威懾</strong>（紅色藏品已提高競技減傷，更要主堆威懾）；依自身雙防選<strong>護甲增強</strong>或<strong>抗性增強</strong>至約 2,500，其次為<strong>競技減傷</strong>、<strong>生命</strong>。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>修女瑟琳娜、蜜雪兒、<br>巫師老侃、李追遠</strong></td><td style="padding:6px 8px; border:1px solid #334155;">被動雙防高者搭對應<strong>護甲/抗性增強</strong>；其餘比照前排選<strong>威懾</strong>、<strong>競技減傷</strong>、<strong>生命</strong>（後排功能型可帶 1～2 件<strong>高傷防禦</strong>）。</td></tr>
+      </table>
+    </div>
+    <div class="lang-ja" style="display:none;">
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">一、解放条件と生産ルール</div>
+      <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0; margin-bottom:14px;">
+        <div><strong style="color:#fbbf24;">S4シーズン</strong>突入かつプレイヤーレベル<strong style="color:#fbbf24;">Lv.61</strong>到達で「リサイクル工場」が解放。英雄の欠片やゴミ袋を消費して生産ポイントを獲得：</div>
+        <table style="width:100%; border-collapse:collapse; margin:8px 0; text-align:center; background:#1e293b;">
+          <tr style="background:rgba(251,191,36,0.18); color:#fbbf24;"><th style="padding:5px; border:1px solid #334155;">英雄の欠片レアリティ</th><th style="padding:5px; border:1px solid #334155;">1個あたりの獲得ポイント</th></tr>
+          <tr><td style="padding:5px; border:1px solid #334155; color:#facc15;">黄色・伝説</td><td style="padding:5px; border:1px solid #334155;"><strong>10 pt</strong></td></tr>
+          <tr><td style="padding:5px; border:1px solid #334155; color:#c084fc;">紫色・エピック</td><td style="padding:5px; border:1px solid #334155;"><strong>2 pt</strong></td></tr>
+          <tr><td style="padding:5px; border:1px solid #334155; color:#60a5fa;">藍色・レア</td><td style="padding:5px; border:1px solid #334155;"><strong>1 pt</strong></td></tr>
+        </table>
+        <div>• <strong style="color:#38bdf8;">通常生産：</strong><strong>100 pt</strong> 貯まるごとに1回実行可能。</div>
+        <div>• <strong style="color:#38bdf8;">高級生産：</strong>通常生産10回ごとに<strong>高級生産が1回無料追加</strong>（ポイント消費なし）。つまり 1,000 pt ＝ 通常10回＋高級1回。</div>
+      </div>
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">二、補給の11段階品質と排出確率</div>
+      <div style="background:#0f172a; border-left:3px solid #f59e0b; padding:8px 10px; border-radius:6px; color:#e2e8f0; margin-bottom:14px;">
+        <div style="margin-bottom:6px;">青★5からスタートし、<strong>同品質・同ステータスの補給3個</strong>で1段階上に合成可能（<span style="color:#fca5a5;">※注意：ランクアップ時にステータスは再抽選される</span>）：</div>
+        <div style="background:#1e293b; padding:6px 8px; border-radius:4px; text-align:center; font-weight:700; color:#fde047; margin-bottom:8px;">青★5 → 紫★4 → 紫★5 → 黄★3 → 黄★4 → 黄★5 → 赤★1 → 赤★2 → 赤★3 → 赤★4 → 赤★5</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <table style="width:100%; border-collapse:collapse; text-align:center; background:#1e293b;">
+            <tr style="background:rgba(56,189,248,0.18); color:#38bdf8;"><th colspan="2" style="padding:4px; border:1px solid #334155;">通常生産の排出確率</th></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>48%</strong></td><td style="padding:4px; border:1px solid #334155;">エピック★4 ×2（紫★4）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>31%</strong></td><td style="padding:4px; border:1px solid #334155;">エピック★5 ×2（紫★5）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>21%</strong></td><td style="padding:4px; border:1px solid #334155;">伝説★3 ×2（黄★3）</td></tr>
+          </table>
+          <table style="width:100%; border-collapse:collapse; text-align:center; background:#1e293b;">
+            <tr style="background:rgba(251,191,36,0.18); color:#fbbf24;"><th colspan="2" style="padding:4px; border:1px solid #334155;">高級生産の排出確率</th></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>50%</strong></td><td style="padding:4px; border:1px solid #334155;">伝説★3 ×2（黄★3）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>30%</strong></td><td style="padding:4px; border:1px solid #334155;">伝説★4 ×4（黄★4）</td></tr>
+            <tr><td style="padding:4px; border:1px solid #334155;"><strong>20%</strong></td><td style="padding:4px; border:1px solid #334155;">伝説★5 ×3（黄★5）</td></tr>
+          </table>
+        </div>
+        <div style="margin-top:6px; color:#94a3b8;">💡 生産ポイントの入手手段は限られているため、「毎日特価パック」内のゴミ袋をチェック推奨。</div>
+      </div>
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">三、ステータス効率の目安と全18種選別</div>
+      <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+        <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#34d399;">制圧と威嚇（最重要）：</strong>タンクは被ダメ減の「威嚇」、アタッカーは与ダメ増の「制圧」を選択。制圧はまず<strong style="color:#fbbf24;">約2,000pt</strong>を目標にし（約2,020pt以降は+100ptでも与ダメ増加が1%未満）、到達後は同品質の<strong style="color:#fbbf24;">競技与ダメ増</strong>へ切り替えるのが最適。</div>
+        <div style="background:#0f172a; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#34d399;">防御強化と耐性強化：</strong>バフ適用後の実数値が<strong style="color:#fbbf24;">約2,500</strong>に達すれば十分。それ以上は効率が大きく低下するため過剰投資は非推奨。</div>
+        <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#38bdf8;">HP / 攻撃 / スキル強度：</strong><strong>独立乗算</strong>で計算され既存の与ダメ・被ダメ補正と掛け合わされるため、優先度は競技与ダメ・被ダメに次ぐ高さ。タンクはHP、アタッカーは主力ダメージ源に合わせて攻撃かスキル強度を選択。</div>
+        <div style="background:#0f172a; border-left:3px solid #94a3b8; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#cbd5e1;">その他・低効率ステータスの解説：</strong><br>• <strong>固定ダメ増減：</strong>赤★3を8個揃えても固定軽減64万（500万ダメージに対し12.8%減）にとどまり、同品質の競技被ダメ減（35%減）に大きく劣る。<br>• <strong>破除 / 貫通 / 攻速：</strong>破除は片方のダメージ種にしか効かず汎用性が低い。固定貫通は割合強化された高防御に希釈されやすい。攻撃速度は「氷寒コア」や大量の行動阻害で活かしにくい。<br>• <strong>高ダメ防御 / 低ダメ強化：</strong>発動条件付き（例：HP5,000万タンクの場合、単発1,250万超の被弾で高ダメ防御が発動）。セリーナやミシェルなど後衛補助キャラに1〜2個持たせる程度が有効。</div>
+        <div style="background:#0f172a; border-left:3px solid #38bdf8; padding:8px 10px; border-radius:6px; color:#e2e8f0;"><strong style="color:#38bdf8;">6×6マス配置の基準：</strong>全36マス。青★5〜赤★4は<strong>4マス</strong>占有（赤★5のみ<strong>3マス</strong>）。形状がランダムで綺麗に埋めきるのは難しいため、<strong style="color:#fbbf24;">1キャラあたり8個（32マス）</strong>を基準にリソース計画を立てるのがおすすめ。</div>
+        <div style="background:#0f172a; border-left:3px solid #ef4444; padding:8px 10px; border-radius:6px; color:#e2e8f0;">
+          <div style="margin-bottom:4px;"><strong style="color:#e2e8f0;">📋 全18種のランダムステータス一覧：</strong>制圧、威嚇、防御強化、耐性強化、HP、攻撃、スキル強度、競技与ダメ増、競技被ダメ減、攻撃破除、技強破除、防御貫通、耐性貫通、固定ダメ増、固定ダメ減、攻撃速度、高ダメ防御、低ダメ強化。</div>
+          <strong style="color:#fca5a5;">🗑️ 優先して合成素材（エサ）に回せる9種：</strong>攻撃破除、技強破除、防御貫通、耐性貫通、固定ダメ増、固定ダメ減、攻撃速度、高ダメ防御、低ダメ強化。<br>
+          <span style="color:#94a3b8;">（※ 例外：秦璃は「耐性貫通」を保持。セリーナ・ミシェル等の後衛サポーターは「高ダメ防御」を1〜2個保持してもOK。）</span>
+        </div>
+      </div>
+      <div style="color:#fbbf24; font-weight:700; font-size:0.95rem; margin-bottom:6px;">四、S4主要キャラ別おすすめ補給編成</div>
+      <table style="width:100%; border-collapse:collapse; background:#1e293b; font-size:0.85rem;">
+        <tr style="background:rgba(251,191,36,0.18); color:#fbbf24; text-align:left;"><th style="padding:6px 8px; border:1px solid #334155; width:30%;">英雄名</th><th style="padding:6px 8px; border:1px solid #334155;">推奨ステータスと優先順位</th></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>永生ラオジョウ・ランボー</strong></td><td style="padding:6px 8px; border:1px solid #334155;">まず<strong>制圧</strong>を約2,000ptまで確保 → <strong>競技与ダメ増</strong> → 主力ダメージ源に応じた<strong>攻撃</strong>または<strong>スキル強度</strong>。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>霧隠千代</strong></td><td style="padding:6px 8px; border:1px solid #334155;"><strong>攻撃</strong>、<strong>競技与ダメ増</strong>をメインに編成。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>秦璃</strong></td><td style="padding:6px 8px; border:1px solid #334155;"><strong>耐性貫通</strong>、<strong>競技与ダメ増</strong>をメインに編成。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>雷教授</strong></td><td style="padding:6px 8px; border:1px solid #334155;"><strong>競技与ダメ増</strong>、<strong>スキル強度</strong>をメインに編成。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>自由闘士・探偵ツインズ</strong></td><td style="padding:6px 8px; border:1px solid #334155;"><strong>威嚇</strong>を最優先（赤秘宝で競技被ダメ減を盛れるため威嚇の効率がさらに高い）。自身の防御・耐性値に応じて<strong>防御強化</strong>または<strong>耐性強化</strong>（約2,500目安）を選び、残りは<strong>競技被ダメ減</strong>・<strong>HP</strong>。</td></tr>
+        <tr><td style="padding:6px 8px; border:1px solid #334155;"><strong>修女セリーナ・ミシェル・<br>ウィザードラオカン・李追遠</strong></td><td style="padding:6px 8px; border:1px solid #334155;">パッシブで防御・耐性が高いキャラは対応する<strong>防御/耐性強化</strong>を採用。その他は前衛タンク同様に<strong>威嚇</strong>・<strong>競技被ダメ減</strong>・<strong>HP</strong>（後衛機能型は<strong>高ダメ防御</strong>1〜2個も選択肢）。</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin-bottom:0; cursor:pointer;" onclick="var b=document.getElementById('ruleGuideBox');var t=document.getElementById('btnRuleToggle');var h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?(currentLang==='ja'?'閉じる ▲':'收合閱讀 ▲'):(currentLang==='ja'?'開く ▼':'展開閱讀 ▼');">
+    <span class="lang-zh">💡 新手避坑、基地委任與每日必做鐵則</span>
+
         <span class="lang-ja" style="display:none;">💡 初心者向けリソース節約・拠点委任・日課の鉄則</span>
         <button type="button" id="btnRuleToggle" style="padding:4px 10px; font-size:0.8rem;">展開閱讀 ▼</button>
       </h2>
@@ -655,6 +775,7 @@
         if (overlay) overlay.style.display = open ? 'block' : 'none';
       }
       function selectDrawerPage(page) {
+        scatterPageWatermarks();
         document.getElementById('pageSupply').style.display = (page === 'supply') ? 'block' : 'none';
         document.getElementById('pageTools').style.display = (page === 'tools') ? 'block' : 'none';
         document.getElementById('pageGuides').style.display = (page === 'guides') ? 'block' : 'none';
@@ -1237,6 +1358,25 @@
       calcWheelNeed();
       showCheckinPopup();
       renderPresetPreview();
+      function scatterPageWatermarks() {
+        const layer = document.getElementById('randomWatermarkLayer');
+        if (!layer) return;
+        layer.textContent = '';
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const item = document.createElement('div');
+          const topPct = Math.floor(Math.random() * 94) + 2;
+          const leftPct = Math.floor(Math.random() * 88) + 2;
+          const angle = Math.floor(Math.random() * 60) - 30;
+          const sizeRem = (1.05 + Math.random() * 0.55).toFixed(2);
+          const alpha = (0.035 + Math.random() * 0.025).toFixed(3);
+          item.style.cssText = 'position:absolute; top:' + topPct + '%; left:' + leftPct + '%; transform:rotate(' + angle + 'deg); font-size:' + sizeRem + 'rem; font-weight:800; color:rgba(248,250,252,' + alpha + '); letter-spacing:2px; white-space:nowrap;';
+          item.textContent = 'Donny';
+          layer.appendChild(item);
+        }
+      }
+      scatterPageWatermarks();
+
       init();
     </script>
   </body>
